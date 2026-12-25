@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#04193f" />
+  <title>AH Moving — অ্যাডমিন প্যানেল</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
+  <!-- Leaflet Map CSS for Live Location Tracking -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --navy: #04193f;
+      --navy-2: #0a2d6b;
+      --gold: #ffcf12;
+      --gold-soft: #fff6d6;
+      --dark-red: #8b0000;
+      --dark-red-2: #5c0000;
+      --dark-red-border: #ff4d4d;
+      --bg: #eef3fb;
+      --card: #ffffff;
+      --border: #d7e2f2;
+      --text: #0f172a;
+      --muted: #475569;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #021433;
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 1140px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(0,0,0,0.45);
+    }
+
+    /* Header */
+    .admin-header {
+      background: linear-gradient(135deg, #021433 0%, #092a66 100%);
+      color: #fff;
+      padding: 14px 18px;
+      border-bottom: 3px solid var(--gold);
+      border-radius: 0 0 22px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      flex-wrap: wrap;
+    }
+    .hdr-left { display: flex; align-items: center; gap: 12px; }
+    .hdr-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--navy);
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 19px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .hdr-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .hdr-title { margin: 0; font-size: 20px; font-weight: 900; color: #fff; line-height: 1.15; }
+    .hdr-sub { margin: 2px 0 0; font-size: 12px; color: var(--gold); font-weight: 700; }
+    .hdr-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sync-badge {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,207,18,0.55);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+    .dot.offline { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+    .btn-gold {
+      background: var(--gold);
+      color: #021433;
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-navy {
+      background: linear-gradient(90deg, #04193f 0%, #0b3275 100%);
+      color: var(--gold);
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-back {
+      background: var(--dark-red);
+      color: #fff;
+      border: 1.5px solid var(--dark-red-border);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-live {
+      background: #15803d;
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .container { padding: 14px 16px 36px; display: flex; flex-direction: column; gap: 14px; }
+
+    /* Views (Home Dashboard vs Separate List Interfaces) */
+    .view-screen { display: none; flex-direction: column; gap: 14px; }
+    .view-screen.active { display: flex; }
+
+    /* Clickable Stats Grid (Top Buttons) */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 18px;
+      padding: 15px 16px;
+      box-shadow: 0 6px 18px rgba(4,25,63,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--navy-2);
+    }
+    .stat-card.gold-top { border-top-color: var(--gold); }
+
+    /* DARK RED ACTIVE / CLICKED STATE */
+    .stat-card.is-dark-red,
+    .stat-card:active {
+      background: linear-gradient(135deg, var(--dark-red) 0%, var(--dark-red-2) 100%) !important;
+      border-color: var(--dark-red-border) !important;
+      border-top-color: var(--dark-red-border) !important;
+      box-shadow: 0 10px 26px rgba(139, 0, 0, 0.45) !important;
+      transform: scale(0.99);
+    }
+    .stat-card.is-dark-red .stat-label,
+    .stat-card:active .stat-label,
+    .stat-card.is-dark-red .stat-val,
+    .stat-card:active .stat-val,
+    .stat-card.is-dark-red .stat-hint,
+    .stat-card:active .stat-hint {
+      color: #ffffff !important;
+    }
+    .stat-card.is-dark-red .stat-ico,
+    .stat-card:active .stat-ico {
+      background: rgba(255,255,255,0.18) !important;
+      border-color: #ffffff !important;
+    }
+
+    .stat-label { font-size: 13px; color: var(--muted); font-weight: 800; }
+    .stat-val { font-size: 28px; font-weight: 900; color: var(--navy); line-height: 1.1; margin-top: 2px; }
+    .stat-hint { font-size: 11px; color: var(--navy-2); font-weight: 700; margin-top: 5px; }
+    .stat-ico {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      display: grid; place-items: center; font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    /* Quick Action Tab Buttons */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .tab-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .tab-btn.is-dark-red,
+    .tab-btn:active {
+      background: linear-gradient(135deg, var(--dark-red) 0%, var(--dark-red-2) 100%) !important;
+      color: #ffffff !important;
+      border-color: var(--dark-red-border) !important;
+      box-shadow: 0 6px 16px rgba(139, 0, 0, 0.35);
+    }
+
+    /* Sub-screen Header Bar */
+    .subscreen-bar {
+      background: linear-gradient(135deg, var(--dark-red) 0%, var(--dark-red-2) 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border: 1.5px solid var(--dark-red-border);
+    }
+    .subscreen-title { margin: 0; font-size: 17px; font-weight: 900; color: #fff; }
+    .subscreen-sub { margin: 2px 0 0; font-size: 12px; color: #fecaca; }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 6px 18px rgba(4,25,63,0.05);
+    }
+    .card-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title { margin: 0; font-size: 16px; font-weight: 900; color: var(--navy); }
+    .card-sub-rule {
+      font-size: 12px;
+      color: var(--muted);
+      margin: -6px 0 12px;
+      background: #f1f5f9;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border-left: 3px solid var(--navy);
+    }
+    .card-sub-rule.gold-rule { border-left-color: var(--gold); background: #fffbea; }
+
+    /* Search & Filter Bar */
+    .search-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .input, .textarea, .select {
+      width: 100%;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      background: #fff;
+      outline: none;
+    }
+    .input:focus, .textarea:focus, .select:focus { border-color: var(--navy); }
+    .search-row .input { flex: 1; min-width: 200px; }
+
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .pill-btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pill-btn.active,
+    .pill-btn:active {
+      background: var(--dark-red);
+      color: #ffffff;
+      border-color: var(--dark-red-border);
+    }
+
+    /* User List */
+    .user-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 10px;
+    }
+    .user-item {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .user-item:hover {
+      border-color: var(--dark-red);
+      background: #fff5f5;
+      transform: translateY(-2px);
+    }
+    .u-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: var(--navy); color: var(--gold);
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 17px;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .u-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .u-info { min-width: 0; flex: 1; }
+    .u-name {
+      margin: 0; font-size: 14.5px; font-weight: 900; color: var(--navy);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .u-meta { font-size: 12px; color: var(--muted); margin-top: 2px; word-break: break-word; }
+    .doc-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+    .doc-chip {
+      font-size: 10.5px;
+      font-weight: 800;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-top: 5px;
+      margin-left: 4px;
+    }
+    .live-dot-mini {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #16a34a;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.25); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 5px;
+    }
+    .badge.basic { background: #e0f2fe; color: #075985; }
+    .badge.partner { background: var(--gold-soft); color: #854d0e; border: 1px solid var(--gold); }
+    .badge.running { background: var(--warn-bg); color: var(--warn); }
+    .badge.approved { background: var(--ok-bg); color: var(--ok); }
+    .badge.pending { background: #e2e8f0; color: #334155; }
+
+    /* Orders Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    /* Note Card */
+    .note-preview {
+      background: linear-gradient(135deg, #fff6d6 0%, #ffffff 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+    .note-preview h4 { margin: 0 0 4px; font-size: 13.5px; color: var(--navy); }
+    .note-preview p { margin: 0; font-size: 13px; color: var(--text); white-space: pre-wrap; }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    /* Profile Modal & Live Map */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2,20,51,0.78);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #fff;
+      border: 2.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .modal-close {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 0; background: #e2e8f0; color: var(--navy);
+      font-size: 18px; font-weight: 900; cursor: pointer;
+    }
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #04193f 0%, #0a2d6b 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .profile-pic {
+      width: 72px; height: 72px; border-radius: 50%;
+      border: 3px solid var(--gold);
+      background: #fff; color: var(--navy);
+      display: grid; place-items: center;
+      font-size: 26px; font-weight: 900;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .profile-pic img { width: 100%; height: 100%; object-fit: cover; }
+    .detail-list { display: flex; flex-direction: column; gap: 8px; }
+    .detail-row {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 11px;
+      font-size: 13px;
+    }
+    .detail-row strong { color: var(--navy); display: block; font-size: 11.5px; }
+    .doc-highlight {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+    }
+    .live-map-card {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .live-map-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    #liveMapContainer {
+      width: 100%;
+      height: 230px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      z-index: 1;
+    }
+    .map-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--dark-red);
+      color: #fff;
+      border: 1.5px solid var(--dark-red-border);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 150;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="app-shell">
+    <header class="admin-header">
+      <div class="hdr-left">
+        <div id="adminLogo" class="hdr-logo">AH</div>
+        <div>
+          <h1 class="hdr-title">AH Moving — অ্যাডমিন প্যানেল</h1>
+          <p class="hdr-sub">যেকোনো বাটনে চাপ দিলে ডার্ক রেড হয়ে আলাদা ইন্টারফেসে তালিকা দেখাবে</p>
+        </div>
+      </div>
+      <div class="hdr-right">
+        <div class="sync-badge">
+          <span id="syncDot" class="dot"></span>
+          <span id="syncText">Firebase লাইভ সিঙ্ক চালু</span>
+        </div>
+        <button class="btn-gold" type="button" onclick="refreshAll()">↻ রিফ্রেশ</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- HOME DASHBOARD INTERFACE -->
+      <div id="homeDashboard" class="view-screen active">
+        <section class="stats-grid" aria-label="সামারি বাটনসমূহ">
+          <button id="btnStatAllUsers" class="stat-card" type="button" onclick="openInterface('all_users', this)">
+            <div>
+              <div class="stat-label">মোট ইউজার</div>
+              <div id="statTotalUsers" class="stat-val">0</div>
+              <div class="stat-hint">চাপলে আলাদা পেজে সব ইউজার →</div>
+            </div>
+            <div class="stat-ico">👥</div>
+          </button>
+
+          <button id="btnStatBasic" class="stat-card" type="button" onclick="openInterface('basic', this)">
+            <div>
+              <div class="stat-label">বেসিক প্ল্যান ইউজার</div>
+              <div id="statBasic" class="stat-val">0</div>
+              <div class="stat-hint">নাম, নম্বর ও পাসওয়ার্ড →</div>
+            </div>
+            <div class="stat-ico">👤</div>
+          </button>
+
+          <button id="btnStatPartner" class="stat-card gold-top" type="button" onclick="openInterface('partner', this)">
+            <div>
+              <div class="stat-label">সার্ভিস পার্টনার / ড্রাইভার</div>
+              <div id="statPartner" class="stat-val">0</div>
+              <div class="stat-hint">NID/লাইসেন্স ও লাইভ লোকেশন →</div>
+            </div>
+            <div class="stat-ico">🚚</div>
+          </button>
+
+          <button id="btnStatOrders" class="stat-card gold-top" type="button" onclick="openInterface('orders', this)">
+            <div>
+              <div class="stat-label">মোট অর্ডার</div>
+              <div id="statTotalOrders" class="stat-val">0</div>
+              <div class="stat-hint">চাপলে আলাদা পেজে সব অর্ডার →</div>
+            </div>
+            <div class="stat-ico">📦</div>
+          </button>
+
+          <button id="btnStatRunning" class="stat-card" type="button" onclick="openInterface('running', this)">
+            <div>
+              <div class="stat-label">রানিং সার্ভিস</div>
+              <div id="statRunning" class="stat-val">0</div>
+              <div class="stat-hint">চাপলে রানিং লিস্ট →</div>
+            </div>
+            <div class="stat-ico">🟢</div>
+          </button>
+        </section>
+
+        <nav class="tabs">
+          <button id="tabBtn-all_users" class="tab-btn" type="button" onclick="openInterface('all_users', this)">👥 মোট ইউজার</button>
+          <button id="tabBtn-basic" class="tab-btn" type="button" onclick="openInterface('basic', this)">👤 বেসিক ইউজার</button>
+          <button id="tabBtn-partner" class="tab-btn" type="button" onclick="openInterface('partner', this)">🚚 সার্ভিস পার্টনার / ড্রাইভার</button>
+          <button id="tabBtn-orders" class="tab-btn" type="button" onclick="openInterface('orders', this)">📦 মোট অর্ডার ও রানিং</button>
+          <button id="tabBtn-notes" class="tab-btn" type="button" onclick="openInterface('notes', this)">📝 পার্টনারদের নোট</button>
+        </nav>
+
+        <div class="card" style="text-align:center; padding: 26px 16px;">
+          <div style="font-size:32px; margin-bottom:6px;">🧭</div>
+          <h2 style="margin:0; font-size:17px; color:var(--navy);">অ্যাডমিন ড্যাশবোর্ড</h2>
+          <p style="margin:6px 0 0; font-size:13.5px; color:var(--muted);">
+            উপরের যেকোনো বাটনে চাপ দিলে বাটনটি সাথে সাথে <strong>ডার্ক রেড</strong> হয়ে উঠবে এবং আপনাকে আলাদা ইন্টারফেসে নিয়ে গিয়ে সম্পূর্ণ তালিকা দেখাবে।
+          </p>
+        </div>
+      </div>
+
+      <!-- SEPARATE INTERFACE: ALL USERS -->
+      <section id="view-all_users" class="view-screen">
+        <div class="subscreen-bar">
+          <div>
+            <h2 class="subscreen-title">👥 মোট রেজিস্ট্রেশনকৃত ইউজার</h2>
+            <p class="subscreen-sub">বেসিক এবং সার্ভিস পার্টনার/ড্রাইভার মিলিয়ে সম্পূর্ণ তালিকা</p>
+          </div>
+          <button class="btn-back" type="button" onclick="goHome()">← ড্যাশবোর্ডে ফিরুন</button>
+        </div>
+        <div class="card">
+          <div class="card-hdr">
+            <h3 class="card-title">সকল ইউজার</h3>
+            <span id="allUsersCountTag" class="badge pending">0 জন</span>
+          </div>
+          <div class="search-row">
+            <input id="searchAllUsers" class="input" type="text" placeholder="নাম, মোবাইল, NID, লাইসেন্স বা ঠিকানা দিয়ে খুঁজুন..." oninput="renderUsers()" />
+          </div>
+          <div id="allUsersList" class="user-list"></div>
+        </div>
+      </section>
+
+      <!-- SEPARATE INTERFACE: BASIC USERS -->
+      <section id="view-basic" class="view-screen">
+        <div class="subscreen-bar">
+          <div>
+            <h2 class="subscreen-title">👤 বেসিক প্ল্যান ইউজার</h2>
+            <p class="subscreen-sub">শুধুমাত্র নাম, মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে তৈরি অ্যাকাউন্ট</p>
+          </div>
+          <button class="btn-back" type="button" onclick="goHome()">← ড্যাশবোর্ডে ফিরুন</button>
+        </div>
+        <div class="card">
+          <div class="card-hdr">
+            <h3 class="card-title">বেসিক ইউজার তালিকা</h3>
+            <span id="basicCountTag" class="badge basic">0 জন</span>
+          </div>
+          <div class="card-sub-rule">
+            নিয়ম: যারা শুধুমাত্র <strong>নাম, মোবাইল নম্বর ও পাসওয়ার্ড</strong> দিয়ে অ্যাকাউন্ট করেছেন (কোনো NID, ড্রাইভিং লাইসেন্স বা গাড়ির লাইসেন্স নেই) তারা এখানে দেখাবেন।
+          </div>
+          <div class="search-row">
+            <input id="searchBasic" class="input" type="text" placeholder="বেসিক ইউজারের নাম, মোবাইল নম্বর বা ঠিকানা খুঁজুন..." oninput="renderUsers()" />
+          </div>
+          <div id="basicList" class="user-list"></div>
+        </div>
+      </section>
+
+      <!-- SEPARATE INTERFACE: SERVICE PARTNERS / DRIVERS -->
+      <section id="view-partner" class="view-screen">
+        <div class="subscreen-bar">
+          <div>
+            <h2 class="subscreen-title">🚚 সার্ভিস পার্টনার / ড্রাইভার</h2>
+            <p class="subscreen-sub">নামের উপর ক্লিক করলে লাইভ লোকেশন ম্যাপে দেখা যাবে</p>
+          </div>
+          <button class="btn-back" type="button" onclick="goHome()">← ড্যাশবোর্ডে ফিরুন</button>
+        </div>
+        <div class="card">
+          <div class="card-hdr">
+            <h3 class="card-title">সার্ভিস পার্টনার / ড্রাইভার তালিকা</h3>
+            <span id="partnerCountTag" class="badge partner">0 জন</span>
+          </div>
+          <div class="card-sub-rule gold-rule">
+            যাদের <strong>গাড়ির লাইসেন্স, ড্রাইভিং লাইসেন্স বা NID নম্বর</strong> আছে তারা এখানে দেখাবে। যেকোনো পার্টনারের নামের উপর ক্লিক করলেই তার <strong>লাইভ লোকেশন ম্যাপে</strong> দেখতে পারবেন।
+          </div>
+          <div class="search-row">
+            <input id="searchPartner" class="input" type="text" placeholder="পার্টনার/ড্রাইভারের নাম, মোবাইল, NID বা লাইসেন্স নম্বর দিয়ে খুঁজুন..." oninput="renderUsers()" />
+          </div>
+          <div id="partnerList" class="user-list"></div>
+        </div>
+      </section>
+
+      <!-- SEPARATE INTERFACE: ORDERS & RUNNING -->
+      <section id="view-orders" class="view-screen">
+        <div class="subscreen-bar">
+          <div>
+            <h2 id="ordersScreenTitle" class="subscreen-title">📦 মোট অর্ডার ও রানিং সার্ভিস</h2>
+            <p class="subscreen-sub">অর্ডার অ্যাপ্রুভাল, রানিং ও স্ট্যাটাস পরিবর্তন</p>
+          </div>
+          <button class="btn-back" type="button" onclick="goHome()">← ড্যাশবোর্ডে ফিরুন</button>
+        </div>
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <h3 class="card-title">অর্ডার তালিকা</h3>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">মোট অ্যাপ্রুভড কাজ: <strong id="statApprovedInline">0</strong></div>
+            </div>
+            <button class="btn-outline" type="button" onclick="openAddOrderModal()">+ নতুন সার্ভিস / অর্ডার</button>
+          </div>
+          <div class="filter-pills">
+            <button id="ordFilter-all" class="pill-btn active" type="button" onclick="setOrderFilter('all')">সব অর্ডার</button>
+            <button id="ordFilter-running" class="pill-btn" type="button" onclick="setOrderFilter('running')">রানিং সার্ভিস</button>
+            <button id="ordFilter-approved" class="pill-btn" type="button" onclick="setOrderFilter('approved')">অ্যাপ্রুভড</button>
+            <button id="ordFilter-pending" class="pill-btn" type="button" onclick="setOrderFilter('pending')">পেন্ডিং</button>
+            <button id="ordFilter-completed" class="pill-btn" type="button" onclick="setOrderFilter('completed')">সম্পন্ন</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>অর্ডার / সার্ভিস</th>
+                  <th>রুট / অবস্থান</th>
+                  <th>ইউজার</th>
+                  <th>পার্টনার / কে অ্যাপ্রুভ করেছে</th>
+                  <th>স্ট্যাটাস</th>
+                  <th>অ্যাকশন</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEPARATE INTERFACE: PARTNER NOTES -->
+      <section id="view-notes" class="view-screen">
+        <div class="subscreen-bar">
+          <div>
+            <h2 class="subscreen-title">📝 পার্টনারদের জন্য বিশেষ নোট</h2>
+            <p class="subscreen-sub">শুধুমাত্র সার্ভিস পার্টনার / ড্রাইভার অ্যাকাউন্টে শো করবে</p>
+          </div>
+          <button class="btn-back" type="button" onclick="goHome()">← ড্যাশবোর্ডে ফিরুন</button>
+        </div>
+        <div class="card">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div>
+              <label style="font-size:12.5px;font-weight:800;color:var(--navy);display:block;margin-bottom:4px;">নোটের শিরোনাম</label>
+              <input id="noteTitle" class="input" type="text" placeholder="যেমন: আজকের জরুরি নির্দেশনা" />
+            </div>
+            <div>
+              <label style="font-size:12.5px;font-weight:800;color:var(--navy);display:block;margin-bottom:4px;">নোটের বিস্তারিত (শুধুমাত্র পার্টনার/ড্রাইভাররা দেখবে)</label>
+              <textarea id="noteBody" class="textarea" rows="4" placeholder="পার্টনারদের জন্য নোট লিখুন..."></textarea>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-navy" type="button" onclick="savePartnerNote()">📤 রিয়েল-টাইমে নোট পাঠান</button>
+              <button class="btn-outline" type="button" onclick="clearPartnerNote()">🗑️ নোট মুছে ফেলুন</button>
+            </div>
+          </div>
+          <div class="note-preview">
+            <h4 id="liveNoteTitle">বর্তমান অ্যাক্টিভ নোট: নেই</h4>
+            <p id="liveNoteBody">এখনো কোনো নোট যোগ করা হয়নি।</p>
+            <div id="liveNoteMeta" style="font-size:11px;color:var(--muted);margin-top:6px;"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Profile Details + Live Location Modal -->
+  <div id="profileModal" class="modal-backdrop" onclick="if(event.target===this) closeProfileModal()">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 style="margin:0;color:var(--navy);font-size:17px;">ব্যক্তির সম্পূর্ণ প্রোফাইল ও লাইভ লোকেশন</h3>
+        <button class="modal-close" type="button" onclick="closeProfileModal()">×</button>
+      </div>
+      <div id="profileModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Add Order Modal -->
+  <div id="orderModal" class="modal-backdrop" onclick="if(event.target===this) closeOrderModal()">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 style="margin:0;color:var(--navy);font-size:17px;">নতুন সার্ভিস / অর্ডার যোগ করুন</h3>
+        <button class="modal-close" type="button" onclick="closeOrderModal()">×</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        <input id="ordTitle" class="input" type="text" placeholder="সার্ভিসের নাম (যেমন: বাসা শিফট - ২ টন ট্রাক)" />
+        <input id="ordRoute" class="input" type="text" placeholder="লোকেশন / রুট (যেমন: কাঁচপুর → উত্তরা)" />
+        <input id="ordUser" class="input" type="text" placeholder="ইউজারের নাম ও নম্বর" />
+        <input id="ordPartner" class="input" type="text" placeholder="যে পার্টনার অ্যাপ্রুভ করেছে (ঐচ্ছিক)" />
+        <select id="ordStatus" class="select">
+          <option value="running">রানিং (Running)</option>
+          <option value="approved">অ্যাপ্রুভড (Approved)</option>
+          <option value="pending">পেন্ডিং (Pending)</option>
+          <option value="completed">সম্পন্ন (Completed)</option>
+        </select>
+        <button class="btn-navy" type="button" onclick="saveNewOrder()">সংরক্ষণ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Firebase Realtime SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    const FIREBASE_DB_URL = "https://ahmoving-39703-default-rtdb.firebaseio.com";
+    let db = null;
+    try {
+      firebase.initializeApp({ databaseURL: FIREBASE_DB_URL });
+      db = firebase.database();
+    } catch (e) {
+      console.warn("Firebase init fallback to REST:", e);
+    }
+
+    let usersMap = {};
+    let ordersMap = {};
+    let partnerNote = null;
+    let orderFilter = "all";
+    let currentProfileId = null;
+    let liveMap = null;
+    let liveMarker = null;
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function escapeHtml(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function clearDarkRedStates() {
+      document.querySelectorAll(".is-dark-red").forEach(el => el.classList.remove("is-dark-red"));
+    }
+
+    // বাটনে চাপ দিলে সাথে সাথে ডার্ক রেড হবে এবং আলাদা ইন্টারফেসে নিয়ে যাবে
+    function openInterface(target, clickedEl) {
+      clearDarkRedStates();
+      if (clickedEl) clickedEl.classList.add("is-dark-red");
+
+      // সংশ্লিষ্ট স্ট্যাট/ট্যাব বাটনও ডার্ক রেড করে রাখা
+      const statMap = {
+        all_users: "btnStatAllUsers",
+        basic: "btnStatBasic",
+        partner: "btnStatPartner",
+        orders: "btnStatOrders",
+        running: "btnStatRunning"
+      };
+      const tabMap = {
+        all_users: "tabBtn-all_users",
+        basic: "tabBtn-basic",
+        partner: "tabBtn-partner",
+        orders: "tabBtn-orders",
+        running: "tabBtn-orders",
+        notes: "tabBtn-notes"
+      };
+      if (statMap[target]) {
+        const s = document.getElementById(statMap[target]);
+        if (s) s.classList.add("is-dark-red");
+      }
+      if (tabMap[target]) {
+        const t = document.getElementById(tabMap[target]);
+        if (t) t.classList.add("is-dark-red");
+      }
+
+      // সামান্য ভিজ্যুয়াল ফিডব্যাক দিয়েই আলাদা ইন্টারফেস ওপেন করা
+      setTimeout(() => {
+        document.querySelectorAll(".view-screen").forEach(v => v.classList.remove("active"));
+        if (target === "running") {
+          orderFilter = "running";
+          syncOrderFilterPills();
+          document.getElementById("ordersScreenTitle").textContent = "🟢 রানিং সার্ভিস তালিকা";
+          document.getElementById("view-orders").classList.add("active");
+          renderOrders();
+        } else if (target === "orders") {
+          orderFilter = "all";
+          syncOrderFilterPills();
+          document.getElementById("ordersScreenTitle").textContent = "📦 মোট অর্ডার তালিকা";
+          document.getElementById("view-orders").classList.add("active");
+          renderOrders();
+        } else {
+          const viewEl = document.getElementById("view-" + target);
+          if (viewEl) viewEl.classList.add("active");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 140);
+    }
+
+    function goHome() {
+      document.querySelectorAll(".view-screen").forEach(v => v.classList.remove("active"));
+      document.getElementById("homeDashboard").classList.add("active");
+      clearDarkRedStates();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function pickValue(u, keys) {
+      for (const k of keys) {
+        const val = u[k];
+        if (val !== undefined && val !== null && String(val).trim() !== "") {
+          return String(val).trim();
+        }
+      }
+      return "";
+    }
+
+    function getPartnerDocs(u) {
+      const nid = pickValue(u, ["nid", "nidNumber", "nid_number", "nidNo", "nationalId", "national_id"]);
+      const drivingLicense = pickValue(u, ["drivingLicense", "driving_license", "drivingLicenseNumber", "driving_license_no", "dlNumber", "dlNo", "driverLicense", "driver_license"]);
+      const vehicleLicense = pickValue(u, ["vehicleLicense", "vehicle_license", "carLicense", "car_license", "gariLicense", "vehicleReg", "vehicleRegNo", "vehicleNumber", "plateNumber", "truckLicense", "fitnessLicense"]);
+      return { nid, drivingLicense, vehicleLicense };
+    }
+
+    function getUserGps(u) {
+      if (!u) return null;
+      if (u.gps && u.gps.lat != null && u.gps.lng != null) {
+        return { lat: Number(u.gps.lat), lng: Number(u.gps.lng), accuracy: u.gps.accuracy || 0, updatedAt: u.gps.updatedAt || u.updatedAt || null };
+      }
+      if (u.location && typeof u.location === "object" && u.location.lat != null && u.location.lng != null) {
+        return { lat: Number(u.location.lat), lng: Number(u.location.lng), accuracy: u.location.accuracy || 0, updatedAt: u.location.updatedAt || u.updatedAt || null };
+      }
+      if (u.lat != null && u.lng != null) {
+        return { lat: Number(u.lat), lng: Number(u.lng), accuracy: u.accuracy || 0, updatedAt: u.updatedAt || null };
+      }
+      return null;
+    }
+
+    function isServicePartner(u) {
+      if (!u) return false;
+      const role = String(u.role || u.accountType || u.userType || "").toLowerCase().trim();
+      const roleIsPartner = ["partner", "driver", "service_partner", "service partner", "ড্রাইভার", "পার্টনার"].includes(role);
+      const docs = getPartnerDocs(u);
+      return roleIsPartner || Boolean(docs.nid || docs.drivingLicense || docs.vehicleLicense);
+    }
+
+    function syncOrderFilterPills() {
+      ["all", "running", "approved", "pending", "completed"].forEach(f => {
+        const el = document.getElementById("ordFilter-" + f);
+        if (el) el.classList.toggle("active", orderFilter === f);
+      });
+    }
+
+    function setOrderFilter(filter) {
+      orderFilter = filter;
+      syncOrderFilterPills();
+      renderOrders();
+    }
+
+    function setSyncStatus(online) {
+      const dot = document.getElementById("syncDot");
+      const txt = document.getElementById("syncText");
+      dot.classList.toggle("offline", !online);
+      txt.textContent = online ? "Firebase লাইভ সিঙ্ক চালু" : "অফলাইন / সংযোগ চেক করুন";
+    }
+
+    function formatTime(ts) {
+      if (!ts) return "উল্লেখ নেই";
+      try { return new Date(ts).toLocaleString("bn-BD"); } catch (e) { return String(ts); }
+    }
+
+    function renderUsers() {
+      const qAll = (document.getElementById("searchAllUsers").value || "").toLowerCase();
+      const qBasic = (document.getElementById("searchBasic").value || "").toLowerCase();
+      const qPartner = (document.getElementById("searchPartner").value || "").toLowerCase();
+
+      const all = Object.entries(usersMap || {}).map(([id, u]) => ({ id, ...(u || {}) }));
+      const partners = all.filter(u => isServicePartner(u));
+      const basics = all.filter(u => !isServicePartner(u));
+
+      document.getElementById("statTotalUsers").textContent = all.length;
+      document.getElementById("statBasic").textContent = basics.length;
+      document.getElementById("statPartner").textContent = partners.length;
+
+      document.getElementById("allUsersCountTag").textContent = all.length + " জন";
+      document.getElementById("basicCountTag").textContent = basics.length + " জন";
+      document.getElementById("partnerCountTag").textContent = partners.length + " জন";
+
+      const filterFn = (u, q) => {
+        if (!q) return true;
+        const docs = getPartnerDocs(u);
+        return [
+          u.name, u.phone, u.id, u.role, u.accountType, u.address, u.presentAddress,
+          docs.nid, docs.drivingLicense, docs.vehicleLicense
+        ].some(v => String(v || "").toLowerCase().includes(q));
+      };
+
+      const renderList = (list, elId, emptyMsg) => {
+        const el = document.getElementById(elId);
+        if (!list.length) {
+          el.innerHTML = `<div class="empty-state">${emptyMsg}</div>`;
+          return;
+        }
+        el.innerHTML = list.map(u => {
+          const isPartner = isServicePartner(u);
+          const docs = getPartnerDocs(u);
+          const gps = getUserGps(u);
+          const name = escapeHtml(u.name || "নাম নেই");
+          const phone = escapeHtml(u.phone || u.id || "");
+          const addr = escapeHtml(u.address || u.presentAddress || (gps ? `GPS: ${gps.lat.toFixed(3)}, ${gps.lng.toFixed(3)}` : "ঠিকানা নেই"));
+          const photo = u.photoUrl || u.avatarUrl || u.image || "";
+          const initials = name.slice(0, 2).toUpperCase();
+
+          let docChips = "";
+          if (isPartner) {
+            const chips = [];
+            if (docs.nid) chips.push(`<span class="doc-chip">NID: ${escapeHtml(docs.nid)}</span>`);
+            if (docs.drivingLicense) chips.push(`<span class="doc-chip">ড্রাইভিং: ${escapeHtml(docs.drivingLicense)}</span>`);
+            if (docs.vehicleLicense) chips.push(`<span class="doc-chip">গাড়ির লাইসেন্স: ${escapeHtml(docs.vehicleLicense)}</span>`);
+            if (chips.length) docChips = `<div class="doc-chips">${chips.join("")}</div>`;
+          }
+
+          return `
+            <div class="user-item" onclick="openProfileModal('${escapeHtml(u.id)}')">
+              <div class="u-avatar">${photo ? `<img src="${escapeHtml(photo)}" alt="${name}" />` : initials}</div>
+              <div class="u-info">
+                <p class="u-name">${name}</p>
+                <div class="u-meta">📞 ${phone}</div>
+                <div class="u-meta">📍 ${addr}</div>
+                ${docChips}
+                <div>
+                  <span class="badge ${isPartner ? "partner" : "basic"}">${isPartner ? "সার্ভিস পার্টনার / ড্রাইভার" : "বেসিক প্ল্যান"}</span>
+                  ${gps ? `<span class="live-pill"><span class="live-dot-mini"></span>লাইভ লোকেশন</span>` : ""}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      };
+
+      renderList(all.filter(u => filterFn(u, qAll)), "allUsersList", "এখনো কোনো ইউজার রেজিস্ট্রেশন করেননি।");
+      renderList(basics.filter(u => filterFn(u, qBasic)), "basicList", "এখনো কোনো বেসিক ইউজার রেজিস্ট্রেশন করেননি।");
+      renderList(partners.filter(u => filterFn(u, qPartner)), "partnerList", "এখনো কোনো সার্ভিস পার্টনার বা ড্রাইভার রেজিস্ট্রেশন করেননি।");
+    }
+
+    function destroyLiveMap() {
+      if (liveMap) {
+        try { liveMap.remove(); } catch (e) {}
+        liveMap = null;
+        liveMarker = null;
+      }
+    }
+
+    function renderLiveMap(gps, label) {
+      if (!gps || typeof L === "undefined") return;
+      const container = document.getElementById("liveMapContainer");
+      if (!container) return;
+
+      if (!liveMap) {
+        liveMap = L.map("liveMapContainer").setView([gps.lat, gps.lng], 15);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "&copy; OpenStreetMap"
+        }).addTo(liveMap);
+        liveMarker = L.marker([gps.lat, gps.lng]).addTo(liveMap).bindPopup(label).openPopup();
+        setTimeout(() => liveMap && liveMap.invalidateSize(), 200);
+      } else {
+        liveMap.setView([gps.lat, gps.lng], liveMap.getZoom());
+        if (liveMarker) liveMarker.setLatLng([gps.lat, gps.lng]).setPopupContent(label);
+      }
+    }
+
+    function openProfileModal(userId) {
+      const u = usersMap[userId];
+      if (!u) return;
+      currentProfileId = userId;
+      destroyLiveMap();
+
+      const isPartner = isServicePartner(u);
+      const docs = getPartnerDocs(u);
+      const gps = getUserGps(u);
+      const name = escapeHtml(u.name || "নাম নেই");
+      const phone = escapeHtml(u.phone || userId);
+      const photo = u.photoUrl || u.avatarUrl || u.image || "";
+      const addr = escapeHtml(u.address || u.presentAddress || "ঠিকানা দেওয়া হয়নি");
+
+      const skipKeys = [
+        "name","phone","role","accountType","userType","photoUrl","avatarUrl","image",
+        "address","presentAddress","gps","lat","lng","accuracy","pass","password",
+        "nid","nidNumber","nid_number","nidNo","nationalId","national_id",
+        "drivingLicense","driving_license","drivingLicenseNumber","driving_license_no","dlNumber","dlNo","driverLicense","driver_license",
+        "vehicleLicense","vehicle_license","carLicense","car_license","gariLicense","vehicleReg","vehicleRegNo","vehicleNumber","plateNumber","truckLicense","fitnessLicense"
+      ];
+      const extraKeys = Object.entries(u).filter(([k]) => !skipKeys.includes(k));
+
+      const mapSection = gps ? `
+        <div class="live-map-card">
+          <div class="live-map-hdr">
+            <strong style="color:#15803d;font-size:13.5px;">🟢 লাইভ GPS লোকেশন</strong>
+            <span id="liveCoordsText" style="font-size:11.5px;color:var(--muted);font-weight:700;">${gps.lat.toFixed(5)}, ${gps.lng.toFixed(5)}</span>
+          </div>
+          <div id="liveMapContainer"></div>
+          <div class="map-actions">
+            <a id="gmapsLinkBtn" class="btn-live" href="https://www.google.com/maps?q=${gps.lat},${gps.lng}" target="_blank">🗺️ Google Maps-এ খুলুন ↗</a>
+            <button class="btn-outline" type="button" onclick="refreshAll(); toast('লাইভ লোকেশন আপডেট করা হয়েছে');">↻ লোকেশন রিফ্রেশ</button>
+          </div>
+        </div>
+      ` : `
+        <div class="detail-row" style="background:#fef2f2;border-color:#fecaca;margin-bottom:10px;">
+          <strong style="color:#b91c1c;">লাইভ লোকেশন পাওয়া যায়নি</strong>
+          এই ইউজার/পার্টনার এখনো GPS লোকেশন শেয়ার করেননি।
+        </div>
+      `;
+
+      document.getElementById("profileModalBody").innerHTML = `
+        <div class="profile-hero">
+          <div class="profile-pic">${photo ? `<img src="${escapeHtml(photo)}" alt="${name}" />` : name.slice(0,2)}</div>
+          <div>
+            <div style="font-size:18px;font-weight:900;">${name}</div>
+            <div style="font-size:13px;color:var(--gold);font-weight:700;">📞 ${phone}</div>
+            <span class="badge ${isPartner ? "partner" : "basic"}">${isPartner ? "সার্ভিস পার্টনার / ড্রাইভার" : "বেসিক প্ল্যান (নাম, নম্বর ও পাসওয়ার্ড)"}</span>
+          </div>
+        </div>
+        ${mapSection}
+        <div class="detail-list">
+          ${isPartner ? `
+            <div class="detail-row doc-highlight"><strong>এনআইডি (NID) নম্বর</strong>${escapeHtml(docs.nid || "দেওয়া হয়নি")}</div>
+            <div class="detail-row doc-highlight"><strong>ড্রাইভিং লাইসেন্স নম্বর</strong>${escapeHtml(docs.drivingLicense || "দেওয়া হয়নি")}</div>
+            <div class="detail-row doc-highlight"><strong>গাড়ির লাইসেন্স / রেজিস্ট্রেশন নম্বর</strong>${escapeHtml(docs.vehicleLicense || "দেওয়া হয়নি")}</div>
+          ` : ""}
+          <div class="detail-row"><strong>ঠিকানা</strong>${addr}</div>
+          <div class="detail-row"><strong>সর্বশেষ লগইন / আপডেট</strong>${formatTime(u.updatedAt || u.loggedInAt)}</div>
+          ${extraKeys.map(([k, v]) => `
+            <div class="detail-row"><strong>${escapeHtml(k)}</strong>${escapeHtml(typeof v === "object" ? JSON.stringify(v) : v)}</div>
+          `).join("")}
+        </div>
+      `;
+      document.getElementById("profileModal").classList.add("show");
+      if (gps) setTimeout(() => renderLiveMap(gps, `${name} (${phone})`), 80);
+    }
+
+    function updateOpenProfileLiveLocation() {
+      if (!currentProfileId) return;
+      const u = usersMap[currentProfileId];
+      if (!u) return;
+      const gps = getUserGps(u);
+      if (!gps) return;
+      const coordsEl = document.getElementById("liveCoordsText");
+      const linkEl = document.getElementById("gmapsLinkBtn");
+      if (coordsEl) coordsEl.textContent = `${gps.lat.toFixed(5)}, ${gps.lng.toFixed(5)}`;
+      if (linkEl) linkEl.href = `https://www.google.com/maps?q=${gps.lat},${gps.lng}`;
+      renderLiveMap(gps, `${escapeHtml(u.name || "পার্টনার")} (${escapeHtml(u.phone || currentProfileId)})`);
+    }
+
+    function closeProfileModal() {
+      currentProfileId = null;
+      destroyLiveMap();
+      document.getElementById("profileModal").classList.remove("show");
+    }
+
+    function renderPartnerNote() {
+      const t = document.getElementById("liveNoteTitle");
+      const b = document.getElementById("liveNoteBody");
+      const m = document.getElementById("liveNoteMeta");
+      if (partnerNote && (partnerNote.title || partnerNote.body)) {
+        t.textContent = partnerNote.title || "পার্টনারদের জন্য নির্দেশনা";
+        b.textContent = partnerNote.body || "";
+        m.textContent = `সর্বশেষ আপডেট: ${formatTime(partnerNote.updatedAt)} • শুধুমাত্র সার্ভিস পার্টনার/ড্রাইভার অ্যাকাউন্টে দৃশ্যমান`;
+      } else {
+        t.textContent = "বর্তমান অ্যাক্টিভ নোট: নেই";
+        b.textContent = "এখনো কোনো নোট যোগ করা হয়নি।";
+        m.textContent = "";
+      }
+    }
+
+    async function savePartnerNote() {
+      const title = document.getElementById("noteTitle").value.trim();
+      const body = document.getElementById("noteBody").value.trim();
+      if (!body) { toast("অনুগ্রহ করে নোটের বিবরণ লিখুন।"); return; }
+      const payload = { title: title || "অ্যাডমিনের জরুরি নোট", body, targetRole: "partner", updatedAt: Date.now() };
+      try {
+        if (db) await db.ref("partner_notes/latest").set(payload);
+        else await fetch(`${FIREBASE_DB_URL}/partner_notes/latest.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        toast("✅ নোট রিয়েল-টাইমে সার্ভিস পার্টনারদের কাছে পাঠানো হয়েছে!");
+        document.getElementById("noteTitle").value = "";
+        document.getElementById("noteBody").value = "";
+      } catch (e) { toast("❌ নোট সেভ করতে সমস্যা হয়েছে।"); }
+    }
+
+    async function clearPartnerNote() {
+      try {
+        if (db) await db.ref("partner_notes/latest").remove();
+        else await fetch(`${FIREBASE_DB_URL}/partner_notes/latest.json`, { method: "DELETE" });
+        toast("🗑️ পার্টনার নোট মুছে ফেলা হয়েছে।");
+      } catch (e) { toast("❌ মুছতে সমস্যা হয়েছে।"); }
+    }
+
+    function renderOrders() {
+      const entries = Object.entries(ordersMap || {}).map(([id, o]) => ({ id, ...(o || {}) }));
+      entries.sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+
+      const runningCount = entries.filter(o => o.status === "running").length;
+      const approvedCount = entries.filter(o => o.status === "approved" || o.approvedBy).length;
+
+      document.getElementById("statTotalOrders").textContent = entries.length;
+      document.getElementById("statRunning").textContent = runningCount;
+      document.getElementById("statApprovedInline").textContent = approvedCount;
+
+      const filtered = entries.filter(o => {
+        const st = o.status || "pending";
+        if (orderFilter === "all") return true;
+        if (orderFilter === "approved") return st === "approved" || !!o.approvedBy;
+        return st === orderFilter;
+      });
+
+      const tbody = document.getElementById("ordersTbody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">এই ফিল্টারে কোনো সার্ভিস বা অর্ডার নেই।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(o => {
+        const st = o.status || "pending";
+        const stLabel = st === "running" ? "রানিং" : st === "approved" ? "অ্যাপ্রুভড" : st === "completed" ? "সম্পন্ন" : "পেন্ডিং";
+        const stClass = st === "running" ? "running" : st === "approved" || st === "completed" ? "approved" : "pending";
+        return `
+          <tr>
+            <td><strong>${escapeHtml(o.title || o.service || o.id)}</strong><div style="font-size:11px;color:var(--muted);">${escapeHtml(o.id)}</div></td>
+            <td>${escapeHtml(o.route || o.location || o.address || "উল্লেখ নেই")}</td>
+            <td>${escapeHtml(o.userName || o.user || "অজানা")}</td>
+            <td>${escapeHtml(o.approvedBy || o.partnerName || "এখনো অ্যাপ্রুভ হয়নি")}</td>
+            <td><span class="badge ${stClass}">${stLabel}</span></td>
+            <td>
+              <select class="select" style="padding:4px 6px;font-size:12px;width:auto;" onchange="updateOrderStatus('${escapeHtml(o.id)}', this.value)">
+                <option value="pending" ${st==="pending"?"selected":""}>পেন্ডিং</option>
+                <option value="approved" ${st==="approved"?"selected":""}>অ্যাপ্রুভড</option>
+                <option value="running" ${st==="running"?"selected":""}>রানিং</option>
+                <option value="completed" ${st==="completed"?"selected":""}>সম্পন্ন</option>
+              </select>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function updateOrderStatus(orderId, status) {
+      try {
+        const patch = { status, updatedAt: Date.now() };
+        if (status === "approved") patch.approvedBy = "Admin (অ্যাডমিন প্যানেল)";
+        if (db) await db.ref("orders/" + orderId).update(patch);
+        else await fetch(`${FIREBASE_DB_URL}/orders/${encodeURIComponent(orderId)}.json`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patch) });
+        toast("স্ট্যাটাস রিয়েল-টাইমে আপডেট হয়েছে!");
+      } catch (e) { toast("আপডেট ব্যর্থ হয়েছে।"); }
+    }
+
+    function openAddOrderModal() { document.getElementById("orderModal").classList.add("show"); }
+    function closeOrderModal() { document.getElementById("orderModal").classList.remove("show"); }
+
+    async function saveNewOrder() {
+      const title = document.getElementById("ordTitle").value.trim();
+      const route = document.getElementById("ordRoute").value.trim();
+      const userName = document.getElementById("ordUser").value.trim();
+      const approvedBy = document.getElementById("ordPartner").value.trim();
+      const status = document.getElementById("ordStatus").value;
+      if (!title || !route) { toast("সার্ভিসের নাম ও লোকেশন লিখুন।"); return; }
+      const id = "ORD-" + Math.floor(100000 + Math.random() * 900000);
+      const data = { title, route, userName: userName || "ইউজার", approvedBy: approvedBy || "", status, createdAt: Date.now(), updatedAt: Date.now() };
+      try {
+        if (db) await db.ref("orders/" + id).set(data);
+        else await fetch(`${FIREBASE_DB_URL}/orders/${id}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+        closeOrderModal();
+        toast("নতুন সার্ভিস যোগ করা হয়েছে!");
+      } catch (e) { toast("সার্ভিস যোগ করা যায়নি।"); }
+    }
+
+    function initRealtimeListeners() {
+      if (db) {
+        db.ref(".info/connected").on("value", snap => setSyncStatus(!!snap.val()));
+        db.ref("users").on("value", snap => { usersMap = snap.val() || {}; renderUsers(); updateOpenProfileLiveLocation(); });
+        db.ref("orders").on("value", snap => { ordersMap = snap.val() || {}; renderOrders(); });
+        db.ref("partner_notes/latest").on("value", snap => { partnerNote = snap.val() || null; renderPartnerNote(); });
+        db.ref("cms_media/logoUrl").on("value", snap => {
+          const url = snap.val();
+          if (url) document.getElementById("adminLogo").innerHTML = `<img src="${escapeHtml(url)}" alt="AH" />`;
+        });
+      } else {
+        refreshAll();
+        setInterval(refreshAll, 2500);
+      }
+    }
+
+    async function refreshAll() {
+      try {
+        const [uRes, oRes, nRes] = await Promise.all([
+          fetch(`${FIREBASE_DB_URL}/users.json?t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`${FIREBASE_DB_URL}/orders.json?t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`${FIREBASE_DB_URL}/partner_notes/latest.json?t=${Date.now()}`, { cache: "no-store" })
+        ]);
+        if (uRes.ok) usersMap = (await uRes.json()) || {};
+        if (oRes.ok) ordersMap = (await oRes.json()) || {};
+        if (nRes.ok) partnerNote = (await nRes.json()) || null;
+        setSyncStatus(true);
+        renderUsers();
+        renderOrders();
+        renderPartnerNote();
+        updateOpenProfileLiveLocation();
+      } catch (e) {
+        setSyncStatus(false);
+      }
+    }
+
+    initRealtimeListeners();
+  </script>
+</body>
+</html>
