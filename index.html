@@ -38,6 +38,103 @@
       color: var(--text);
       min-height: 100vh;
     }
+
+    /* 5-SECOND CIRCULAR GREEN BLINKING SPLASH SCREEN */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #06281c 0%, #021433 70%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #splashScreen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-ring-wrap {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .splash-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .splash-circle-bg {
+      fill: rgba(16, 185, 129, 0.1);
+      stroke: rgba(34, 197, 94, 0.25);
+      stroke-width: 10;
+    }
+    .splash-circle-progress {
+      fill: none;
+      stroke: #22c55e;
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 678.58;
+      stroke-dashoffset: 678.58;
+      filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.85));
+      transition: stroke-dashoffset 0.1s linear;
+    }
+    .splash-inner-box {
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #065f46 0%, #064e3b 100%);
+      border: 3px solid #4ade80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      box-shadow: 0 0 32px rgba(34, 197, 94, 0.65);
+      animation: greenBlink 1s ease-in-out infinite;
+    }
+    @keyframes greenBlink {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(34, 197, 94, 0.5), inset 0 0 12px rgba(74, 222, 128, 0.35);
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        box-shadow: 0 0 42px rgba(74, 222, 128, 0.95), inset 0 0 22px rgba(134, 239, 172, 0.65);
+        transform: scale(1.03);
+        opacity: 0.88;
+      }
+    }
+    .splash-title {
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.25;
+      margin: 0;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.45);
+    }
+    .splash-sec {
+      color: #bbf7d0;
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+    .splash-caption {
+      color: #86efac;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
     .app-shell {
       width: 100%;
       max-width: 1140px;
@@ -575,6 +672,21 @@
   </style>
 </head>
 <body>
+  <!-- 5-SECOND CIRCULAR GREEN BLINKING SPLASH SCREEN -->
+  <div id="splashScreen" role="status" aria-live="polite">
+    <div class="splash-ring-wrap">
+      <svg class="splash-svg" viewBox="0 0 240 240">
+        <circle class="splash-circle-bg" cx="120" cy="120" r="108"></circle>
+        <circle id="splashProgressRing" class="splash-circle-progress" cx="120" cy="120" r="108"></circle>
+      </svg>
+      <div class="splash-inner-box">
+        <h2 class="splash-title">AH Moving<br/>অ্যাডমিন প্যানেল</h2>
+        <div id="splashCountdown" class="splash-sec">৫ সেকেন্ড...</div>
+      </div>
+    </div>
+    <div class="splash-caption">লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <div class="app-shell">
@@ -583,7 +695,6 @@
         <div id="adminLogo" class="hdr-logo">AH</div>
         <div>
           <h1 class="hdr-title">AH Moving — অ্যাডমিন প্যানেল</h1>
-          <p class="hdr-sub">যেকোনো বাটনে চাপ দিলে ডার্ক রেড হয়ে আলাদা ইন্টারফেসে তালিকা দেখাবে</p>
         </div>
       </div>
       <div class="hdr-right">
@@ -612,7 +723,7 @@
             <div>
               <div class="stat-label">বেসিক প্ল্যান ইউজার</div>
               <div id="statBasic" class="stat-val">0</div>
-              <div class="stat-hint">নাম, নম্বর ও পাসওয়ার্ড →</div>
+              <div class="stat-hint">শুধু নাম, নম্বর ও পাসওয়ার্ড →</div>
             </div>
             <div class="stat-ico">👤</div>
           </button>
@@ -652,14 +763,6 @@
           <button id="tabBtn-orders" class="tab-btn" type="button" onclick="openInterface('orders', this)">📦 মোট অর্ডার ও রানিং</button>
           <button id="tabBtn-notes" class="tab-btn" type="button" onclick="openInterface('notes', this)">📝 পার্টনারদের নোট</button>
         </nav>
-
-        <div class="card" style="text-align:center; padding: 26px 16px;">
-          <div style="font-size:32px; margin-bottom:6px;">🧭</div>
-          <h2 style="margin:0; font-size:17px; color:var(--navy);">অ্যাডমিন ড্যাশবোর্ড</h2>
-          <p style="margin:6px 0 0; font-size:13.5px; color:var(--muted);">
-            উপরের যেকোনো বাটনে চাপ দিলে বাটনটি সাথে সাথে <strong>ডার্ক রেড</strong> হয়ে উঠবে এবং আপনাকে আলাদা ইন্টারফেসে নিয়ে গিয়ে সম্পূর্ণ তালিকা দেখাবে।
-          </p>
-        </div>
       </div>
 
       <!-- SEPARATE INTERFACE: ALL USERS -->
@@ -667,7 +770,7 @@
         <div class="subscreen-bar">
           <div>
             <h2 class="subscreen-title">👥 মোট রেজিস্ট্রেশনকৃত ইউজার</h2>
-            <p class="subscreen-sub">বেসিক এবং সার্ভিস পার্টনার/ড্রাইভার মিলিয়ে সম্পূর্ণ তালিকা</p>
+            <p class="subscreen-sub">বেসিক এবং সার্ভিস পার্টনার/ড্রাইভার মিলিয়ে সম্পূর্ণ তালিকা</p>
           </div>
           <button class="btn-back" type="button" onclick="goHome()">← ড্যাশবোর্ডে ফিরুন</button>
         </div>
@@ -677,7 +780,7 @@
             <span id="allUsersCountTag" class="badge pending">0 জন</span>
           </div>
           <div class="search-row">
-            <input id="searchAllUsers" class="input" type="text" placeholder="নাম, মোবাইল, NID, লাইসেন্স বা ঠিকানা দিয়ে খুঁজুন..." oninput="renderUsers()" />
+            <input id="searchAllUsers" class="input" type="text" placeholder="নাম, মোবাইল, NID, লাইসেন্স বা ঠিকানা দিয়ে খুঁজুন..." oninput="renderUsers()" />
           </div>
           <div id="allUsersList" class="user-list"></div>
         </div>
@@ -698,7 +801,7 @@
             <span id="basicCountTag" class="badge basic">0 জন</span>
           </div>
           <div class="card-sub-rule">
-            নিয়ম: যারা শুধুমাত্র <strong>নাম, মোবাইল নম্বর ও পাসওয়ার্ড</strong> দিয়ে অ্যাকাউন্ট করেছেন (কোনো NID, ড্রাইভিং লাইসেন্স বা গাড়ির লাইসেন্স নেই) তারা এখানে দেখাবেন।
+            কঠোর নিয়ম: শুধুমাত্র <strong>বেসিক প্ল্যান</strong> ইউজাররাই এখানে থাকবেন। কোনো সার্ভিস পার্টনার বা ড্রাইভার কখনোই এখানে মিশবেন না।
           </div>
           <div class="search-row">
             <input id="searchBasic" class="input" type="text" placeholder="বেসিক ইউজারের নাম, মোবাইল নম্বর বা ঠিকানা খুঁজুন..." oninput="renderUsers()" />
@@ -722,10 +825,10 @@
             <span id="partnerCountTag" class="badge partner">0 জন</span>
           </div>
           <div class="card-sub-rule gold-rule">
-            যাদের <strong>গাড়ির লাইসেন্স, ড্রাইভিং লাইসেন্স বা NID নম্বর</strong> আছে তারা এখানে দেখাবে। যেকোনো পার্টনারের নামের উপর ক্লিক করলেই তার <strong>লাইভ লোকেশন ম্যাপে</strong> দেখতে পারবেন।
+            কঠোর নিয়ম: যাদের <strong>পার্টনার/ড্রাইভার রোল, সার্ভিস পার্টনার টাইপ, NID, ড্রাইভিং লাইসেন্স বা গাড়ির তথ্য</strong> আছে, তারা ১০০% এখানেই থাকবেন এবং বেসিকে দেখাবেন না।
           </div>
           <div class="search-row">
-            <input id="searchPartner" class="input" type="text" placeholder="পার্টনার/ড্রাইভারের নাম, মোবাইল, NID বা লাইসেন্স নম্বর দিয়ে খুঁজুন..." oninput="renderUsers()" />
+            <input id="searchPartner" class="input" type="text" placeholder="পার্টনার/ড্রাইভারের নাম, মোবাইল, NID বা লাইসেন্স নম্বর দিয়ে খুঁজুন..." oninput="renderUsers()" />
           </div>
           <div id="partnerList" class="user-list"></div>
         </div>
@@ -848,6 +951,31 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
+    // 5-SECOND CIRCULAR GREEN BLINKING SPLASH PROGRESS
+    (function runSplashScreen() {
+      const splash = document.getElementById("splashScreen");
+      const ring = document.getElementById("splashProgressRing");
+      const countdown = document.getElementById("splashCountdown");
+      const circumference = 2 * Math.PI * 108; // ~678.58
+      const totalMs = 5000;
+      const startTime = Date.now();
+      const bnDigits = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+      const toBn = n => String(n).replace(/[0-9]/g, d => bnDigits[d]);
+
+      const timer = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min(elapsed / totalMs, 1);
+        ring.style.strokeDashoffset = String(circumference * (1 - progress));
+        const remSec = Math.max(0, Math.ceil((totalMs - elapsed) / 1000));
+        countdown.textContent = remSec > 0 ? `${toBn(remSec)} সেকেন্ড...` : "চালু হচ্ছে...";
+
+        if (progress >= 1) {
+          clearInterval(timer);
+          splash.classList.add("hidden");
+        }
+      }, 50);
+    })();
+
     const FIREBASE_DB_URL = "https://ahmoving-39703-default-rtdb.firebaseio.com";
     let db = null;
     try {
@@ -858,10 +986,13 @@
     }
 
     let usersMap = {};
+    let partnersNodeMap = {};
+    let driversNodeMap = {};
     let ordersMap = {};
     let partnerNote = null;
     let orderFilter = "all";
     let currentProfileId = null;
+    let currentProfileObj = null;
     let liveMap = null;
     let liveMarker = null;
 
@@ -884,12 +1015,10 @@
       document.querySelectorAll(".is-dark-red").forEach(el => el.classList.remove("is-dark-red"));
     }
 
-    // বাটনে চাপ দিলে সাথে সাথে ডার্ক রেড হবে এবং আলাদা ইন্টারফেসে নিয়ে যাবে
     function openInterface(target, clickedEl) {
       clearDarkRedStates();
       if (clickedEl) clickedEl.classList.add("is-dark-red");
 
-      // সংশ্লিষ্ট স্ট্যাট/ট্যাব বাটনও ডার্ক রেড করে রাখা
       const statMap = {
         all_users: "btnStatAllUsers",
         basic: "btnStatBasic",
@@ -914,7 +1043,6 @@
         if (t) t.classList.add("is-dark-red");
       }
 
-      // সামান্য ভিজ্যুয়াল ফিডব্যাক দিয়েই আলাদা ইন্টারফেস ওপেন করা
       setTimeout(() => {
         document.querySelectorAll(".view-screen").forEach(v => v.classList.remove("active"));
         if (target === "running") {
@@ -944,25 +1072,43 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function pickValue(u, keys) {
-      for (const k of keys) {
-        const val = u[k];
-        if (val !== undefined && val !== null && String(val).trim() !== "") {
-          return String(val).trim();
+    // গভীরভাবে যেকোনো অবজেক্টের ভেতর থেকে কী খুঁজতে সাহায্য করে
+    function deepPickValue(obj, candidateKeys) {
+      if (!obj || typeof obj !== "object") return "";
+      const lowerKeys = candidateKeys.map(k => k.toLowerCase());
+      for (const [k, v] of Object.entries(obj)) {
+        if (lowerKeys.includes(k.toLowerCase()) && v !== undefined && v !== null && typeof v !== "object" && String(v).trim() !== "") {
+          return String(v).trim();
+        }
+      }
+      // Nested object check (যেমন: docs, profile, vehicle, info, kyc)
+      for (const nestedKey of ["docs", "documents", "kyc", "vehicle", "driver", "partner", "profile", "info", "details", "meta"]) {
+        if (obj[nestedKey] && typeof obj[nestedKey] === "object") {
+          const found = deepPickValue(obj[nestedKey], candidateKeys);
+          if (found) return found;
         }
       }
       return "";
     }
 
     function getPartnerDocs(u) {
-      const nid = pickValue(u, ["nid", "nidNumber", "nid_number", "nidNo", "nationalId", "national_id"]);
-      const drivingLicense = pickValue(u, ["drivingLicense", "driving_license", "drivingLicenseNumber", "driving_license_no", "dlNumber", "dlNo", "driverLicense", "driver_license"]);
-      const vehicleLicense = pickValue(u, ["vehicleLicense", "vehicle_license", "carLicense", "car_license", "gariLicense", "vehicleReg", "vehicleRegNo", "vehicleNumber", "plateNumber", "truckLicense", "fitnessLicense"]);
-      return { nid, drivingLicense, vehicleLicense };
+      const nid = deepPickValue(u, [
+        "nid", "nidNumber", "nid_number", "nidNo", "nid_no", "nationalId", "national_id", "nationalIdNumber", "idNumber", "id_no", "nidCard"
+      ]);
+      const drivingLicense = deepPickValue(u, [
+        "drivingLicense", "driving_license", "drivingLicenseNumber", "driving_license_no", "drivingLicenseNo", "dlNumber", "dlNo", "dl_no", "driverLicense", "driver_license", "licenseNo", "licenseNumber", "license"
+      ]);
+      const vehicleLicense = deepPickValue(u, [
+        "vehicleLicense", "vehicle_license", "vehicleLicenseNo", "carLicense", "car_license", "gariLicense", "gari_license", "vehicleReg", "vehicleRegNo", "vehicle_reg", "vehicleNumber", "vehicle_number", "plateNumber", "plate_no", "truckLicense", "fitnessLicense", "regNo", "regNumber", "carNumber", "carNo"
+      ]);
+      const vehicleType = deepPickValue(u, [
+        "vehicleType", "vehicle_type", "truckType", "carType", "gariType", "vehicleCategory", "serviceType", "service_type"
+      ]);
+      return { nid, drivingLicense, vehicleLicense, vehicleType };
     }
 
     function getUserGps(u) {
-      if (!u) return null;
+      if (!u || typeof u !== "object") return null;
       if (u.gps && u.gps.lat != null && u.gps.lng != null) {
         return { lat: Number(u.gps.lat), lng: Number(u.gps.lng), accuracy: u.gps.accuracy || 0, updatedAt: u.gps.updatedAt || u.updatedAt || null };
       }
@@ -975,12 +1121,118 @@
       return null;
     }
 
-    function isServicePartner(u) {
-      if (!u) return false;
-      const role = String(u.role || u.accountType || u.userType || "").toLowerCase().trim();
-      const roleIsPartner = ["partner", "driver", "service_partner", "service partner", "ড্রাইভার", "পার্টনার"].includes(role);
+    // ১০০% কঠোর (Strict & Hard) শ্রেণীবিভাগ + Deep Scan Checker
+    function containsPartnerSignalDeep(val, keyPath = "") {
+      if (val == null) return false;
+      const kp = String(keyPath).toLowerCase();
+
+      // কী-নামের ভেতরেই যদি পার্টনার/ড্রাইভার/NID/লাইসেন্স/গাড়ি সম্পর্কিত শব্দ থাকে এবং ভ্যালু খালি না হয়
+      const partnerKeyHints = [
+        "partner", "driver", "service_partner", "servicepartner", "nid", "national_id",
+        "nationalid", "license", "dl", "vehicle", "truck", "pickup", "gari", "plate", "reg_no", "regno"
+      ];
+      if (typeof val !== "object") {
+        const s = String(val).trim();
+        if (!s || s === "false" || s === "null" || s === "undefined" || s === "0") return false;
+        if (partnerKeyHints.some(k => kp.includes(k))) return true;
+        const sl = s.toLowerCase();
+        const partnerValueHints = [
+          "partner", "driver", "service partner", "service_partner", "service-partner",
+          "provider", "vendor", "rider", "truck", "pickup", "mover",
+          "পার্টনার", "ড্রাইভার", "সার্ভিস পার্টনার", "গাড়ি", "ট্রাক", "পিকআপ", "ভ্যান", "লেবার"
+        ];
+        if (partnerValueHints.some(h => sl.includes(h))) return true;
+        return false;
+      }
+
+      if (Array.isArray(val)) {
+        return val.some((item, idx) => containsPartnerSignalDeep(item, `${kp}[${idx}]`));
+      }
+      return Object.entries(val).some(([k, v]) => containsPartnerSignalDeep(v, `${kp}.${k}`));
+    }
+
+    function isExplicitBasicOnly(u) {
+      if (!u || typeof u !== "object") return true;
+      const explicitRole = String(
+        u.role || u.accountType || u.account_type || u.userType || u.user_type ||
+        u.plan || u.planType || u.plan_type || u.type || u.category || ""
+      ).toLowerCase().trim();
+      const isBasicWord = ["basic", "basic_user", "basic user", "বেসিক", "বেসিক প্ল্যান", "customer", "client"].includes(explicitRole);
+      if (!isBasicWord) return false;
+      // এমনকি explicit basic বললেও যদি ভেতরে কোনো পার্টনার/ডকুমেন্ট/গাড়ি/লাইসেন্স সিগন্যাল থাকে, তবে সেটাকে basic মানা যাবে না!
+      return !containsPartnerSignalDeep(u, "root");
+    }
+
+    function classifyAccount(u, sourceNode = "users", idKey = "") {
+      if (!u || typeof u !== "object") return "basic";
+
+      // ১. আলাদা partners / drivers / service_partners নোড থেকে এলে ১০০% partner
+      if (["partners", "drivers", "service_partners", "servicepartners"].includes(sourceNode)) {
+        return "partner";
+      }
+
+      // ২. বুলিয়ান বা ডিপ স্ক্যান সিগন্যাল
+      if (
+        u.isPartner === true || u.is_partner === true ||
+        u.isDriver === true || u.is_driver === true ||
+        u.isServicePartner === true || u.is_service_partner === true ||
+        u.verifiedPartner === true
+      ) {
+        return "partner";
+      }
+
       const docs = getPartnerDocs(u);
-      return roleIsPartner || Boolean(docs.nid || docs.drivingLicense || docs.vehicleLicense);
+      if (docs.nid || docs.drivingLicense || docs.vehicleLicense || docs.vehicleType) {
+        return "partner";
+      }
+
+      if (containsPartnerSignalDeep(u, "root")) {
+        return "partner";
+      }
+
+      // ৩. আলাদা নোডে আইডি বা ফোন নম্বর থাকলে ১০০% partner
+      const phoneClean = String(u.phone || idKey || "").replace(/\D/g, "");
+      const extraMaps = [partnersNodeMap, driversNodeMap];
+      for (const m of extraMaps) {
+        if (m && (m[idKey] || (phoneClean && m[phoneClean]))) return "partner";
+      }
+
+      // ৪. Explicit basic হলে এবং কোনো partner signal না থাকলে basic
+      if (isExplicitBasicOnly(u)) return "basic";
+
+      return "basic";
+    }
+
+    function buildUnifiedAccounts() {
+      const merged = new Map();
+
+      const addRecord = (id, data, sourceNode) => {
+        if (!data || typeof data !== "object") return;
+        const phoneKey = String(data.phone || id || "").replace(/\D/g, "") || String(id);
+        const existing = merged.get(phoneKey);
+        if (existing) {
+          // পার্টনার ডেটাকে অগ্রাধিকার দিয়ে মার্জ করা যাতে কখনোই বেসিক হিসেবে ওভাররাইট না হয়
+          const combined = { ...existing, ...data, id: existing.id || id };
+          const combinedType = (existing._accountClass === "partner" || classifyAccount(data, sourceNode, id) === "partner") ? "partner" : "basic";
+          combined._accountClass = combinedType;
+          merged.set(phoneKey, combined);
+        } else {
+          merged.set(phoneKey, {
+            ...data,
+            id,
+            _accountClass: classifyAccount(data, sourceNode, id)
+          });
+        }
+      };
+
+      Object.entries(partnersNodeMap || {}).forEach(([id, u]) => addRecord(id, u, "partners"));
+      Object.entries(driversNodeMap || {}).forEach(([id, u]) => addRecord(id, u, "drivers"));
+      Object.entries(usersMap || {}).forEach(([id, u]) => addRecord(id, u, "users"));
+
+      const all = Array.from(merged.values());
+      const partners = all.filter(u => u._accountClass === "partner");
+      const basics = all.filter(u => u._accountClass === "basic");
+      return { all, partners, basics };
     }
 
     function syncOrderFilterPills() {
@@ -1013,9 +1265,7 @@
       const qBasic = (document.getElementById("searchBasic").value || "").toLowerCase();
       const qPartner = (document.getElementById("searchPartner").value || "").toLowerCase();
 
-      const all = Object.entries(usersMap || {}).map(([id, u]) => ({ id, ...(u || {}) }));
-      const partners = all.filter(u => isServicePartner(u));
-      const basics = all.filter(u => !isServicePartner(u));
+      const { all, partners, basics } = buildUnifiedAccounts();
 
       document.getElementById("statTotalUsers").textContent = all.length;
       document.getElementById("statBasic").textContent = basics.length;
@@ -1030,7 +1280,7 @@
         const docs = getPartnerDocs(u);
         return [
           u.name, u.phone, u.id, u.role, u.accountType, u.address, u.presentAddress,
-          docs.nid, docs.drivingLicense, docs.vehicleLicense
+          docs.nid, docs.drivingLicense, docs.vehicleLicense, docs.vehicleType
         ].some(v => String(v || "").toLowerCase().includes(q));
       };
 
@@ -1041,7 +1291,7 @@
           return;
         }
         el.innerHTML = list.map(u => {
-          const isPartner = isServicePartner(u);
+          const isPartner = u._accountClass === "partner";
           const docs = getPartnerDocs(u);
           const gps = getUserGps(u);
           const name = escapeHtml(u.name || "নাম নেই");
@@ -1056,6 +1306,7 @@
             if (docs.nid) chips.push(`<span class="doc-chip">NID: ${escapeHtml(docs.nid)}</span>`);
             if (docs.drivingLicense) chips.push(`<span class="doc-chip">ড্রাইভিং: ${escapeHtml(docs.drivingLicense)}</span>`);
             if (docs.vehicleLicense) chips.push(`<span class="doc-chip">গাড়ির লাইসেন্স: ${escapeHtml(docs.vehicleLicense)}</span>`);
+            if (docs.vehicleType) chips.push(`<span class="doc-chip">গাড়ি: ${escapeHtml(docs.vehicleType)}</span>`);
             if (chips.length) docChips = `<div class="doc-chips">${chips.join("")}</div>`;
           }
 
@@ -1077,9 +1328,18 @@
         }).join("");
       };
 
+      const strictBasics = basics.filter(u => u._accountClass === "basic" && !containsPartnerSignalDeep(u, "root"));
+      const strictPartners = all.filter(u => u._accountClass === "partner" || containsPartnerSignalDeep(u, "root"));
+
+      // ডিসপ্লে কাউন্টও কঠোর আলাদা লিস্ট অনুযায়ী আপডেট
+      document.getElementById("statBasic").textContent = strictBasics.length;
+      document.getElementById("statPartner").textContent = strictPartners.length;
+      document.getElementById("basicCountTag").textContent = strictBasics.length + " জন";
+      document.getElementById("partnerCountTag").textContent = strictPartners.length + " জন";
+
       renderList(all.filter(u => filterFn(u, qAll)), "allUsersList", "এখনো কোনো ইউজার রেজিস্ট্রেশন করেননি।");
-      renderList(basics.filter(u => filterFn(u, qBasic)), "basicList", "এখনো কোনো বেসিক ইউজার রেজিস্ট্রেশন করেননি।");
-      renderList(partners.filter(u => filterFn(u, qPartner)), "partnerList", "এখনো কোনো সার্ভিস পার্টনার বা ড্রাইভার রেজিস্ট্রেশন করেননি।");
+      renderList(strictBasics.filter(u => filterFn(u, qBasic)), "basicList", "এখনো কোনো বেসিক ইউজার রেজিস্ট্রেশন করেননি।");
+      renderList(strictPartners.filter(u => filterFn(u, qPartner)), "partnerList", "এখনো কোনো সার্ভিস পার্টনার বা ড্রাইভার রেজিস্ট্রেশন করেননি।");
     }
 
     function destroyLiveMap() {
@@ -1109,12 +1369,14 @@
     }
 
     function openProfileModal(userId) {
-      const u = usersMap[userId];
+      const { all } = buildUnifiedAccounts();
+      const u = all.find(x => String(x.id) === String(userId)) || usersMap[userId] || partnersNodeMap[userId] || driversNodeMap[userId];
       if (!u) return;
       currentProfileId = userId;
+      currentProfileObj = u;
       destroyLiveMap();
 
-      const isPartner = isServicePartner(u);
+      const isPartner = u._accountClass === "partner" || classifyAccount(u, "users", userId) === "partner";
       const docs = getPartnerDocs(u);
       const gps = getUserGps(u);
       const name = escapeHtml(u.name || "নাম নেই");
@@ -1123,11 +1385,11 @@
       const addr = escapeHtml(u.address || u.presentAddress || "ঠিকানা দেওয়া হয়নি");
 
       const skipKeys = [
-        "name","phone","role","accountType","userType","photoUrl","avatarUrl","image",
+        "id","_accountClass","name","phone","role","accountType","account_type","userType","user_type","plan","planType","photoUrl","avatarUrl","image",
         "address","presentAddress","gps","lat","lng","accuracy","pass","password",
         "nid","nidNumber","nid_number","nidNo","nationalId","national_id",
         "drivingLicense","driving_license","drivingLicenseNumber","driving_license_no","dlNumber","dlNo","driverLicense","driver_license",
-        "vehicleLicense","vehicle_license","carLicense","car_license","gariLicense","vehicleReg","vehicleRegNo","vehicleNumber","plateNumber","truckLicense","fitnessLicense"
+        "vehicleLicense","vehicle_license","carLicense","car_license","gariLicense","vehicleReg","vehicleRegNo","vehicleNumber","plateNumber","truckLicense","fitnessLicense","vehicleType","vehicle_type"
       ];
       const extraKeys = Object.entries(u).filter(([k]) => !skipKeys.includes(k));
 
@@ -1165,6 +1427,7 @@
             <div class="detail-row doc-highlight"><strong>এনআইডি (NID) নম্বর</strong>${escapeHtml(docs.nid || "দেওয়া হয়নি")}</div>
             <div class="detail-row doc-highlight"><strong>ড্রাইভিং লাইসেন্স নম্বর</strong>${escapeHtml(docs.drivingLicense || "দেওয়া হয়নি")}</div>
             <div class="detail-row doc-highlight"><strong>গাড়ির লাইসেন্স / রেজিস্ট্রেশন নম্বর</strong>${escapeHtml(docs.vehicleLicense || "দেওয়া হয়নি")}</div>
+            ${docs.vehicleType ? `<div class="detail-row doc-highlight"><strong>গাড়ির ধরন</strong>${escapeHtml(docs.vehicleType)}</div>` : ""}
           ` : ""}
           <div class="detail-row"><strong>ঠিকানা</strong>${addr}</div>
           <div class="detail-row"><strong>সর্বশেষ লগইন / আপডেট</strong>${formatTime(u.updatedAt || u.loggedInAt)}</div>
@@ -1179,7 +1442,8 @@
 
     function updateOpenProfileLiveLocation() {
       if (!currentProfileId) return;
-      const u = usersMap[currentProfileId];
+      const { all } = buildUnifiedAccounts();
+      const u = all.find(x => String(x.id) === String(currentProfileId));
       if (!u) return;
       const gps = getUserGps(u);
       if (!gps) return;
@@ -1192,6 +1456,7 @@
 
     function closeProfileModal() {
       currentProfileId = null;
+      currentProfileObj = null;
       destroyLiveMap();
       document.getElementById("profileModal").classList.remove("show");
     }
@@ -1315,6 +1580,8 @@
       if (db) {
         db.ref(".info/connected").on("value", snap => setSyncStatus(!!snap.val()));
         db.ref("users").on("value", snap => { usersMap = snap.val() || {}; renderUsers(); updateOpenProfileLiveLocation(); });
+        db.ref("partners").on("value", snap => { partnersNodeMap = snap.val() || {}; renderUsers(); updateOpenProfileLiveLocation(); });
+        db.ref("drivers").on("value", snap => { driversNodeMap = snap.val() || {}; renderUsers(); updateOpenProfileLiveLocation(); });
         db.ref("orders").on("value", snap => { ordersMap = snap.val() || {}; renderOrders(); });
         db.ref("partner_notes/latest").on("value", snap => { partnerNote = snap.val() || null; renderPartnerNote(); });
         db.ref("cms_media/logoUrl").on("value", snap => {
@@ -1329,12 +1596,16 @@
 
     async function refreshAll() {
       try {
-        const [uRes, oRes, nRes] = await Promise.all([
+        const [uRes, pRes, dRes, oRes, nRes] = await Promise.all([
           fetch(`${FIREBASE_DB_URL}/users.json?t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`${FIREBASE_DB_URL}/partners.json?t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`${FIREBASE_DB_URL}/drivers.json?t=${Date.now()}`, { cache: "no-store" }),
           fetch(`${FIREBASE_DB_URL}/orders.json?t=${Date.now()}`, { cache: "no-store" }),
           fetch(`${FIREBASE_DB_URL}/partner_notes/latest.json?t=${Date.now()}`, { cache: "no-store" })
         ]);
         if (uRes.ok) usersMap = (await uRes.json()) || {};
+        if (pRes.ok) partnersNodeMap = (await pRes.json()) || {};
+        if (dRes.ok) driversNodeMap = (await dRes.json()) || {};
         if (oRes.ok) ordersMap = (await oRes.json()) || {};
         if (nRes.ok) partnerNote = (await nRes.json()) || null;
         setSyncStatus(true);
