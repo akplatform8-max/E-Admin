@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#04193f" />
-  <title>AH Moving — অ্যাডমিন প্যানেল</title>
+  <title>AH Moving — সাব অ্যাডমিন প্যানেল</title>
+  <link rel="icon" type="image/png" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI2IiBmaWxsPSIjMDQxOTNmIi8+PHBhdGggZD0iTTI0IDU4IEw2MCAyNiBMOTYgNTggVjk0IEgyNCBaIiBmaWxsPSIjMGEyZDZiIiBzdHJva2U9IiNmZmNmMTIiIHN0cm9rZS13aWR0aD0iNSIvPjxyZWN0IHg9IjQ2IiB5PSI1NCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjIyIiByeD0iNCIgZmlsbD0iI2ZmY2YxMiIvPjx0ZXh0IHg9IjYwIiB5PSIxMDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmNmMTIiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iOTAwIj5BSCBNT1ZJTkc8L3RleHQ+PC9zdmc+" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -44,13 +45,20 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at center, #06281c 0%, #021433 70%);
+      background: radial-gradient(circle at center, #06281c 0%, #021433 72%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 18px;
       transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .splash-caption {
+      background: rgba(2, 20, 51, 0.82);
+      border: 1.5px solid rgba(74, 222, 128, 0.75);
+      padding: 7px 16px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
     }
     #splashScreen.hidden {
       opacity: 0;
@@ -181,6 +189,26 @@
     .hdr-title { margin: 0; font-size: 20px; font-weight: 900; color: #fff; line-height: 1.15; }
     .hdr-sub { margin: 2px 0 0; font-size: 12px; color: var(--gold); font-weight: 700; }
     .hdr-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lang-select {
+      background: #04193f;
+      color: #ffcf12;
+      border: 1.5px solid #ffcf12;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      outline: none;
+    }
+    html[dir="rtl"] .stat-card,
+    html[dir="rtl"] .subscreen-bar,
+    html[dir="rtl"] .card,
+    html[dir="rtl"] th,
+    html[dir="rtl"] td {
+      text-align: right;
+    }
+    html[dir="rtl"] .detail-list { direction: rtl; }
     .sync-badge {
       background: rgba(255,255,255,0.12);
       border: 1px solid rgba(255,207,18,0.55);
@@ -669,6 +697,173 @@
       z-index: 150;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* AUTH SCREEN (SIGN UP & LOGIN) */
+    #authScreen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 8000;
+      background: linear-gradient(160deg, #021433 0%, #092a66 55%, #021433 100%);
+      overflow-y: auto;
+      padding: 20px 14px 40px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    #authScreen.active { display: flex; }
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 2.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+      margin: auto 0;
+    }
+    .auth-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .auth-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      border: 2.5px solid var(--gold);
+      background: var(--navy);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .auth-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .auth-title { margin: 0; font-size: 20px; font-weight: 900; color: var(--navy); }
+    .auth-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .auth-tab-btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--navy);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .auth-tab-btn.active {
+      background: linear-gradient(135deg, var(--dark-red) 0%, var(--dark-red-2) 100%);
+      color: #fff;
+      border-color: var(--dark-red-border);
+      box-shadow: 0 6px 14px rgba(139,0,0,0.35);
+    }
+    .auth-field {
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      transition: all 0.2s ease;
+    }
+    .auth-field label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .auth-field .field-status {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .auth-field input {
+      width: 100%;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 13.5px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    /* Filled field turns Dark Red theme */
+    .auth-field.filled {
+      background: linear-gradient(135deg, var(--dark-red) 0%, var(--dark-red-2) 100%);
+      border-color: var(--dark-red-border);
+      box-shadow: 0 4px 12px rgba(139,0,0,0.28);
+    }
+    .auth-field.filled label { color: #ffffff; }
+    .auth-field.filled .field-status { color: #ffcf12; }
+    .auth-field.filled input {
+      border-color: #ffcf12;
+      background: #fff5f5;
+      color: #5c0000;
+      font-weight: 700;
+    }
+    .auth-submit-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px 16px;
+      border: 1.5px solid var(--dark-red-border);
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--dark-red) 0%, var(--dark-red-2) 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(139,0,0,0.35);
+    }
+    .auth-submit-btn:active { transform: scale(0.98); }
+    .auth-note {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* BOTTOM PROFILE BAR */
+    .bottom-profile-bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 45;
+      background: linear-gradient(135deg, #021433 0%, #092a66 100%);
+      border-top: 2.5px solid var(--gold);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-profile-bottom {
+      width: 100%;
+      background: linear-gradient(135deg, var(--dark-red) 0%, var(--dark-red-2) 100%);
+      color: #fff;
+      border: 1.5px solid var(--dark-red-border);
+      border-radius: 14px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(139,0,0,0.45);
+    }
+
   </style>
 </head>
 <body>
@@ -680,11 +875,76 @@
         <circle id="splashProgressRing" class="splash-circle-progress" cx="120" cy="120" r="108"></circle>
       </svg>
       <div class="splash-inner-box">
-        <h2 class="splash-title">AH Moving<br/>অ্যাডমিন প্যানেল</h2>
-        <div id="splashCountdown" class="splash-sec">৫ সেকেন্ড...</div>
+        <h2 class="splash-title">AH Moving<br/>Sub-Admin Panel</h2>
+        <div id="splashCountdown" class="splash-sec">5 seconds...</div>
       </div>
     </div>
-    <div class="splash-caption">লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</div>
+    <div class="splash-caption">Loading, please wait...</div>
+  </div>
+
+  
+  <!-- SUB-ADMIN SIGN UP / LOGIN SCREEN -->
+  <div id="authScreen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="auth-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI2IiBmaWxsPSIjMDQxOTNmIi8+PHBhdGggZD0iTTI0IDU4IEw2MCAyNiBMOTYgNTggVjk0IEgyNCBaIiBmaWxsPSIjMGEyZDZiIiBzdHJva2U9IiNmZmNmMTIiIHN0cm9rZS13aWR0aD0iNSIvPjxyZWN0IHg9IjQ2IiB5PSI1NCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjIyIiByeD0iNCIgZmlsbD0iI2ZmY2YxMiIvPjx0ZXh0IHg9IjYwIiB5PSIxMDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmNmMTIiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iOTAwIj5BSCBNT1ZJTkc8L3RleHQ+PC9zdmc+" alt="AH Moving" /></div>
+        <h2 class="auth-title">AH Moving — সাব অ্যাডমিন</h2>
+        <p class="auth-sub">ব্যবহার করতে সাইন আপ বা লগইন করুন</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="authTabSignup" class="auth-tab-btn active" type="button" onclick="switchAuthTab('signup')">সাইন আপ (Sign Up)</button>
+        <button id="authTabLogin" class="auth-tab-btn" type="button" onclick="switchAuthTab('login')">লগইন (Login)</button>
+      </div>
+
+      <!-- SIGN UP FORM -->
+      <form id="signupForm" onsubmit="handleSubAdminSignup(event)" autocomplete="off">
+        <div class="auth-field" id="wrap-suName">
+          <label for="suName">নাম <span class="field-status" id="st-suName">অপূর্ণ</span></label>
+          <input id="suName" type="text" placeholder="আপনার পূর্ণ নাম লিখুন" oninput="markFieldFilled('suName')" required />
+        </div>
+        <div class="auth-field" id="wrap-suAddress">
+          <label for="suAddress">ঠিকানা <span class="field-status" id="st-suAddress">অপূর্ণ</span></label>
+          <input id="suAddress" type="text" placeholder="আপনার ঠিকানা লিখুন" oninput="markFieldFilled('suAddress')" required />
+        </div>
+        <div class="auth-field" id="wrap-suPhone">
+          <label for="suPhone">ফোন নাম্বার <span class="field-status" id="st-suPhone">অপূর্ণ</span></label>
+          <input id="suPhone" type="tel" placeholder="01XXXXXXXXX" oninput="markFieldFilled('suPhone')" required />
+        </div>
+        <div class="auth-field" id="wrap-suWhatsapp">
+          <label for="suWhatsapp">হোয়াটসঅ্যাপ নাম্বার <span class="field-status" id="st-suWhatsapp">অপূর্ণ</span></label>
+          <input id="suWhatsapp" type="tel" placeholder="01XXXXXXXXX" oninput="markFieldFilled('suWhatsapp')" required />
+        </div>
+        <div class="auth-field" id="wrap-suEmail">
+          <label for="suEmail">জিমেইল <span class="field-status" id="st-suEmail">অপূর্ণ</span></label>
+          <input id="suEmail" type="email" placeholder="example@gmail.com" oninput="markFieldFilled('suEmail')" required />
+        </div>
+        <div class="auth-field" id="wrap-suPass">
+          <label for="suPass">পাসওয়ার্ড <span class="field-status" id="st-suPass">অপূর্ণ</span></label>
+          <input id="suPass" type="password" placeholder="কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড" oninput="markFieldFilled('suPass')" required />
+        </div>
+        <div class="auth-field" id="wrap-suConfirmPass">
+          <label for="suConfirmPass">কনফার্ম পাসওয়ার্ড <span class="field-status" id="st-suConfirmPass">অপূর্ণ</span></label>
+          <input id="suConfirmPass" type="password" placeholder="পাসওয়ার্ড আবার লিখুন" oninput="markFieldFilled('suConfirmPass')" required />
+        </div>
+        <button class="auth-submit-btn" type="submit">সাইন আপ সম্পন্ন করুন ও প্যানেলে প্রবেশ করুন →</button>
+        <div class="auth-note">একবার সাইন আপ করলে ৩০ দিন পর্যন্ত আর লগআউট হবে না।</div>
+      </form>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" onsubmit="handleSubAdminLogin(event)" style="display:none;" autocomplete="off">
+        <div class="auth-field" id="wrap-liPhone">
+          <label for="liPhone">ফোন নাম্বার <span class="field-status" id="st-liPhone">অপূর্ণ</span></label>
+          <input id="liPhone" type="tel" placeholder="01XXXXXXXXX" oninput="markFieldFilled('liPhone')" required />
+        </div>
+        <div class="auth-field" id="wrap-liPass">
+          <label for="liPass">পাসওয়ার্ড <span class="field-status" id="st-liPass">অপূর্ণ</span></label>
+          <input id="liPass" type="password" placeholder="আপনার পাসওয়ার্ড লিখুন" oninput="markFieldFilled('liPass')" required />
+        </div>
+        <button class="auth-submit-btn" type="submit">লগইন করুন →</button>
+        <div class="auth-note">নতুন হলে উপরের "সাইন আপ" ট্যাবে ক্লিক করুন।</div>
+      </form>
+    </div>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -692,17 +952,22 @@
   <div class="app-shell">
     <header class="admin-header">
       <div class="hdr-left">
-        <div id="adminLogo" class="hdr-logo">AH</div>
+        <div id="adminLogo" class="hdr-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI2IiBmaWxsPSIjMDQxOTNmIi8+PHBhdGggZD0iTTI0IDU4IEw2MCAyNiBMOTYgNTggVjk0IEgyNCBaIiBmaWxsPSIjMGEyZDZiIiBzdHJva2U9IiNmZmNmMTIiIHN0cm9rZS13aWR0aD0iNSIvPjxyZWN0IHg9IjQ2IiB5PSI1NCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjIyIiByeD0iNCIgZmlsbD0iI2ZmY2YxMiIvPjx0ZXh0IHg9IjYwIiB5PSIxMDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmNmMTIiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iOTAwIj5BSCBNT1ZJTkc8L3RleHQ+PC9zdmc+" alt="AH Moving" /></div>
         <div>
-          <h1 class="hdr-title">AH Moving — অ্যাডমিন প্যানেল</h1>
+          <h1 class="hdr-title">AH Moving — সাব অ্যাডমিন প্যানেল</h1>
         </div>
       </div>
       <div class="hdr-right">
+        <select id="langSelect" class="lang-select" aria-label="Language Selector" onchange="setLanguage(this.value)">
+          <option value="bn">বাংলা (BN)</option>
+          <option value="en">English (EN)</option>
+          <option value="ar">العربية (AR)</option>
+        </select>
         <div class="sync-badge">
           <span id="syncDot" class="dot"></span>
           <span id="syncText">Firebase লাইভ সিঙ্ক চালু</span>
         </div>
-        <button class="btn-gold" type="button" onclick="refreshAll()">↻ রিফ্রেশ</button>
+        <button id="btnRefresh" class="btn-gold" type="button" onclick="refreshAll()">↻ রিফ্রেশ</button>
       </div>
     </header>
 
@@ -754,6 +1019,26 @@
             </div>
             <div class="stat-ico">🟢</div>
           </button>
+
+          <!-- NEW BUTTON: CUSTOMER MESSAGE / REQUEST -->
+          <button id="btnStatCustReq" class="stat-card gold-top" type="button" onclick="openInterface('customer_requests', this)">
+            <div>
+              <div class="stat-label">কাস্টমার মেসেজ / রিকোয়েস্ট</div>
+              <div id="statCustReq" class="stat-val">0</div>
+              <div class="stat-hint">কোম্পানি নোট থেকে আসা মেসেজ →</div>
+            </div>
+            <div class="stat-ico">📩</div>
+          </button>
+
+          <!-- NEW BUTTON: MESSAGE TO USER PANEL -->
+          <button id="btnStatSendMsg" class="stat-card" type="button" onclick="openInterface('send_message', this)">
+            <div>
+              <div class="stat-label">মেসেজ</div>
+              <div class="stat-val" style="font-size:18px;margin-top:6px;">পাঠান</div>
+              <div class="stat-hint">ইউজার প্যানেলে মেসেজ দেখান →</div>
+            </div>
+            <div class="stat-ico">💬</div>
+          </button>
         </section>
 
         <nav class="tabs">
@@ -762,6 +1047,8 @@
           <button id="tabBtn-partner" class="tab-btn" type="button" onclick="openInterface('partner', this)">🚚 সার্ভিস পার্টনার / ড্রাইভার</button>
           <button id="tabBtn-orders" class="tab-btn" type="button" onclick="openInterface('orders', this)">📦 মোট অর্ডার ও রানিং</button>
           <button id="tabBtn-notes" class="tab-btn" type="button" onclick="openInterface('notes', this)">📝 পার্টনারদের নোট</button>
+          <button id="tabBtn-customer_requests" class="tab-btn" type="button" onclick="openInterface('customer_requests', this)">📩 কাস্টমার মেসেজ / রিকোয়েস্ট</button>
+          <button id="tabBtn-send_message" class="tab-btn" type="button" onclick="openInterface('send_message', this)">💬 মেসেজ</button>
         </nav>
       </div>
 
@@ -907,7 +1194,97 @@
           </div>
         </div>
       </section>
+
+      <!-- NEW SEPARATE INTERFACE: CUSTOMER MESSAGE / REQUEST -->
+      <section id="view-customer_requests" class="view-screen">
+        <div class="subscreen-bar">
+          <div>
+            <h2 class="subscreen-title">📩 কাস্টমার মেসেজ / রিকোয়েস্ট</h2>
+            <p class="subscreen-sub">ইউজার প্যানেলের কোম্পানি নোট থেকে পাঠানো কাস্টমারদের মেসেজ ও প্রবলেম</p>
+          </div>
+          <button class="btn-back" type="button" onclick="goHome()">← ড্যাশবোর্ডে ফিরুন</button>
+        </div>
+        <div class="card">
+          <div class="card-hdr">
+            <h3 class="card-title">প্রাপ্ত কাস্টমার মেসেজসমূহ</h3>
+            <span id="custReqCountTag" class="badge pending">0 টি</span>
+          </div>
+          <div id="customerRequestsList" class="detail-list"></div>
+        </div>
+      </section>
+
+      <!-- NEW SEPARATE INTERFACE: SEND MESSAGE TO USER PANEL -->
+      <section id="view-send_message" class="view-screen">
+        <div class="subscreen-bar">
+          <div>
+            <h2 class="subscreen-title">💬 মেসেজ (ইউজার প্যানেলে পাঠান)</h2>
+            <p class="subscreen-sub">এখান থেকে মেসেজ দিলে ইউজার প্যানেলে রিয়েল-টাইমে দেখা যাবে</p>
+          </div>
+          <button class="btn-back" type="button" onclick="goHome()">← ড্যাশবোর্ডে ফিরুন</button>
+        </div>
+        <div class="card">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div>
+              <label style="font-size:12.5px;font-weight:800;color:var(--navy);display:block;margin-bottom:4px;">নির্দিষ্ট ফোন নম্বর (ফাঁকা রাখলে সব ইউজারের কাছে যাবে)</label>
+              <input id="umPhone" class="input" type="text" placeholder="যেমন: 01XXXXXXXXX (সবার জন্য ফাঁকা রাখুন)" />
+            </div>
+            <div>
+              <label style="font-size:12.5px;font-weight:800;color:var(--navy);display:block;margin-bottom:4px;">মেসেজ লিখুন</label>
+              <textarea id="umText" class="textarea" rows="4" placeholder="ইউজার প্যানেলে যে মেসেজটি দেখাতে চান তা লিখুন..."></textarea>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-navy" type="button" onclick="sendUserPanelMessage()">📤 মেসেজ পাঠান</button>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+  </div>
+
+    <footer class="bottom-profile-bar">
+      <button class="btn-profile-bottom" type="button" onclick="openSubAdminProfileModal()">👤 প্রোফাইল (Profile)</button>
+      <button id="btnAdminMsgBottom" class="btn-profile-bottom" type="button" onclick="openAdminMessagesModal()">📩 অ্যাডমিন মেসেজ <span id="adminMsgBadge" style="display:none;background:#ffcf12;color:#021433;border-radius:999px;padding:1px 7px;font-size:11.5px;font-weight:900;">0</span></button>
+    </footer>
+  </div>
+
+  <!-- Sub-Admin Own Profile & Password Change Modal -->
+  <div id="subAdminProfileModal" class="modal-backdrop" onclick="if(event.target===this) closeSubAdminProfileModal()">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 style="margin:0;color:var(--navy);font-size:17px;">👤 আমার প্রোফাইল (সাব অ্যাডমিন)</h3>
+        <button class="modal-close" type="button" onclick="closeSubAdminProfileModal()">×</button>
+      </div>
+      <div id="subAdminProfileInfo" class="detail-list" style="margin-bottom:14px;"></div>
+
+      <div class="card" style="background:#fff5f5;border-color:var(--dark-red-border);">
+        <h4 style="margin:0 0 8px;color:var(--dark-red);font-size:14.5px;">🔑 পাসওয়ার্ড পরিবর্তন করুন</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <input id="cpOldPass" class="input" type="password" placeholder="বর্তমান পাসওয়ার্ড" />
+          <input id="cpNewPass" class="input" type="password" placeholder="নতুন পাসওয়ার্ড" />
+          <input id="cpConfirmPass" class="input" type="password" placeholder="নতুন পাসওয়ার্ড আবার লিখুন" />
+          <button class="btn-navy" type="button" onclick="changeSubAdminPassword()">পাসওয়ার্ড আপডেট করুন</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:8px;">
+        <button class="btn-back" style="width:100%;justify-content:center;" type="button" onclick="logoutSubAdmin()">🚪 লগআউট করুন</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Admin Messages / Notice Modal for Sub-Admins -->
+  <div id="adminMessagesModal" class="modal-backdrop" onclick="if(event.target===this) closeAdminMessagesModal()">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 style="margin:0;color:var(--navy);font-size:17px;">📩 অ্যাডমিন মেসেজ / নোটিশ</h3>
+        <button class="modal-close" type="button" onclick="closeAdminMessagesModal()">×</button>
+      </div>
+      <div class="card-sub-rule gold-rule" style="margin-bottom:12px;">
+        মেইন অ্যাডমিন প্যানেল থেকে সাব অ্যাডমিনদের জন্য পাঠানো সব নোটিশ ও মেসেজ এখানে রিয়েল-টাইমে দেখা যাবে।
+      </div>
+      <div id="adminMessagesList" class="detail-list"></div>
+    </div>
   </div>
 
   <!-- Profile Details + Live Location Modal -->
@@ -951,30 +1328,247 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
-    // 5-SECOND CIRCULAR GREEN BLINKING SPLASH PROGRESS
-    (function runSplashScreen() {
+    const AUTH_SESSION_KEY = "ah_subadmin_session_v1";
+    const AUTH_ACCOUNTS_KEY = "ah_subadmin_accounts_v1";
+    const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+
+    function runSplashScreen(onDone) {
       const splash = document.getElementById("splashScreen");
       const ring = document.getElementById("splashProgressRing");
       const countdown = document.getElementById("splashCountdown");
       const circumference = 2 * Math.PI * 108; // ~678.58
+      splash.classList.remove("hidden");
+      ring.style.strokeDashoffset = String(circumference);
       const totalMs = 5000;
       const startTime = Date.now();
-      const bnDigits = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
-      const toBn = n => String(n).replace(/[0-9]/g, d => bnDigits[d]);
-
       const timer = setInterval(() => {
         const elapsed = Date.now() - startTime;
         const progress = Math.min(elapsed / totalMs, 1);
         ring.style.strokeDashoffset = String(circumference * (1 - progress));
         const remSec = Math.max(0, Math.ceil((totalMs - elapsed) / 1000));
-        countdown.textContent = remSec > 0 ? `${toBn(remSec)} সেকেন্ড...` : "চালু হচ্ছে...";
-
+        countdown.textContent = remSec > 0 ? `${remSec} seconds...` : "Opening...";
         if (progress >= 1) {
           clearInterval(timer);
           splash.classList.add("hidden");
+          if (typeof onDone === "function") onDone();
         }
       }, 50);
-    })();
+    }
+
+    function getSavedSubAdminSession() {
+      try {
+        const raw = localStorage.getItem(AUTH_SESSION_KEY);
+        if (!raw) return null;
+        const sess = JSON.parse(raw);
+        if (!sess || !sess.phone || !sess.expiresAt) return null;
+        if (Date.now() > Number(sess.expiresAt)) {
+          localStorage.removeItem(AUTH_SESSION_KEY);
+          return null;
+        }
+        return sess;
+      } catch (e) { return null; }
+    }
+
+    function getLocalSubAdminAccounts() {
+      try {
+        return JSON.parse(localStorage.getItem(AUTH_ACCOUNTS_KEY) || "{}");
+      } catch (e) { return {}; }
+    }
+
+    function saveLocalSubAdminAccount(acc) {
+      const all = getLocalSubAdminAccounts();
+      const key = String(acc.phone || "").replace(/\D/g, "");
+      if (key) {
+        all[key] = acc;
+        localStorage.setItem(AUTH_ACCOUNTS_KEY, JSON.stringify(all));
+      }
+    }
+
+    function switchAuthTab(tab) {
+      const isSignup = tab === "signup";
+      document.getElementById("authTabSignup").classList.toggle("active", isSignup);
+      document.getElementById("authTabLogin").classList.toggle("active", !isSignup);
+      document.getElementById("signupForm").style.display = isSignup ? "block" : "none";
+      document.getElementById("loginForm").style.display = isSignup ? "none" : "block";
+    }
+
+    function markFieldFilled(id) {
+      const input = document.getElementById(id);
+      const wrap = document.getElementById("wrap-" + id);
+      const status = document.getElementById("st-" + id);
+      if (!input || !wrap) return;
+      const val = (input.value || "").trim();
+      const isFilled = val.length > 0;
+      wrap.classList.toggle("filled", isFilled);
+      if (status) status.textContent = isFilled ? "সম্পূর্ণ ✓" : "অপূর্ণ";
+    }
+
+    async function handleSubAdminSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById("suName").value.trim();
+      const address = document.getElementById("suAddress").value.trim();
+      const phone = document.getElementById("suPhone").value.trim();
+      const whatsapp = document.getElementById("suWhatsapp").value.trim();
+      const email = document.getElementById("suEmail").value.trim();
+      const pass = document.getElementById("suPass").value;
+      const confirmPass = document.getElementById("suConfirmPass").value;
+
+      if (!name || !address || !phone || !whatsapp || !email || !pass || !confirmPass) {
+        toast("অনুগ্রহ করে সব ঘর পূরণ করুন।");
+        return;
+      }
+      if (pass.length < 4) {
+        toast("পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের দিন।");
+        return;
+      }
+      if (pass !== confirmPass) {
+        toast("পাসওয়ার্ড ও কনফার্ম পাসওয়ার্ড মিলেনি!");
+        return;
+      }
+
+      const phoneKey = phone.replace(/\D/g, "") || phone;
+      const account = {
+        name, address, phone, whatsapp, email, pass,
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+      saveLocalSubAdminAccount(account);
+
+      try {
+        if (db) await db.ref("sub_admins/" + phoneKey).set(account);
+        else await fetch(`${FIREBASE_DB_URL}/sub_admins/${encodeURIComponent(phoneKey)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(account)
+        });
+      } catch (err) { console.warn("Firebase save fallback:", err); }
+
+      const session = { ...account, loggedInAt: Date.now(), expiresAt: Date.now() + THIRTY_DAYS_MS };
+      localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
+      document.getElementById("authScreen").classList.remove("active");
+      toast("✅ সাইন আপ সফল! প্যানেল ওপেন হচ্ছে...");
+      runSplashScreen(() => {});
+    }
+
+    async function handleSubAdminLogin(e) {
+      e.preventDefault();
+      const phone = document.getElementById("liPhone").value.trim();
+      const pass = document.getElementById("liPass").value;
+      const phoneKey = phone.replace(/\D/g, "") || phone;
+      const localAll = getLocalSubAdminAccounts();
+      let acc = localAll[phoneKey] || null;
+
+      if (!acc) {
+        try {
+          if (db) {
+            const snap = await db.ref("sub_admins/" + phoneKey).get();
+            if (snap.exists()) acc = snap.val();
+          } else {
+            const res = await fetch(`${FIREBASE_DB_URL}/sub_admins/${encodeURIComponent(phoneKey)}.json`);
+            if (res.ok) acc = await res.json();
+          }
+        } catch (err) {}
+      }
+
+      if (!acc) {
+        toast("এই ফোন নাম্বারে কোনো সাব অ্যাডমিন অ্যাকাউন্ট পাওয়া যায়নি।");
+        return;
+      }
+      if (String(acc.pass) !== String(pass)) {
+        toast("ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।");
+        return;
+      }
+
+      saveLocalSubAdminAccount(acc);
+      const session = { ...acc, loggedInAt: Date.now(), expiresAt: Date.now() + THIRTY_DAYS_MS };
+      localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
+      document.getElementById("authScreen").classList.remove("active");
+      toast("✅ লগইন সফল! প্যানেল ওপেন হচ্ছে...");
+      runSplashScreen(() => {});
+    }
+
+    function openSubAdminProfileModal() {
+      const sess = getSavedSubAdminSession();
+      if (!sess) {
+        document.getElementById("authScreen").classList.add("active");
+        switchAuthTab("login");
+        return;
+      }
+      const expDate = new Date(sess.expiresAt).toLocaleDateString("bn-BD");
+      document.getElementById("subAdminProfileInfo").innerHTML = `
+        <div class="detail-row"><strong>নাম</strong>${escapeHtml(sess.name || "")}</div>
+        <div class="detail-row"><strong>ঠিকানা</strong>${escapeHtml(sess.address || "")}</div>
+        <div class="detail-row"><strong>ফোন নাম্বার</strong>${escapeHtml(sess.phone || "")}</div>
+        <div class="detail-row"><strong>হোয়াটসঅ্যাপ নাম্বার</strong>${escapeHtml(sess.whatsapp || "")}</div>
+        <div class="detail-row"><strong>জিমেইল</strong>${escapeHtml(sess.email || "")}</div>
+        <div class="detail-row doc-highlight"><strong>সেশন মেয়াদ</strong>৩০ দিন (${escapeHtml(expDate)} পর্যন্ত লগআউট হবে না)</div>
+      `;
+      document.getElementById("cpOldPass").value = "";
+      document.getElementById("cpNewPass").value = "";
+      document.getElementById("cpConfirmPass").value = "";
+      document.getElementById("subAdminProfileModal").classList.add("show");
+    }
+
+    function closeSubAdminProfileModal() {
+      document.getElementById("subAdminProfileModal").classList.remove("show");
+    }
+
+    async function changeSubAdminPassword() {
+      const sess = getSavedSubAdminSession();
+      if (!sess) return;
+      const oldP = document.getElementById("cpOldPass").value;
+      const newP = document.getElementById("cpNewPass").value;
+      const confP = document.getElementById("cpConfirmPass").value;
+
+      if (String(oldP) !== String(sess.pass)) {
+        toast("বর্তমান পাসওয়ার্ড মিলেনি!");
+        return;
+      }
+      if (!newP || newP.length < 4) {
+        toast("নতুন পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের দিন।");
+        return;
+      }
+      if (newP !== confP) {
+        toast("নতুন পাসওয়ার্ড ও কনফার্ম পাসওয়ার্ড মিলেনি!");
+        return;
+      }
+
+      sess.pass = newP;
+      sess.updatedAt = Date.now();
+      sess.expiresAt = Date.now() + THIRTY_DAYS_MS;
+      localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(sess));
+      saveLocalSubAdminAccount(sess);
+
+      const phoneKey = String(sess.phone || "").replace(/\D/g, "") || sess.phone;
+      try {
+        if (db) await db.ref("sub_admins/" + phoneKey).update({ pass: newP, updatedAt: sess.updatedAt });
+        else await fetch(`${FIREBASE_DB_URL}/sub_admins/${encodeURIComponent(phoneKey)}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pass: newP, updatedAt: sess.updatedAt })
+        });
+      } catch (err) {}
+
+      toast("✅ পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!");
+      closeSubAdminProfileModal();
+    }
+
+    function logoutSubAdmin() {
+      localStorage.removeItem(AUTH_SESSION_KEY);
+      closeSubAdminProfileModal();
+      switchAuthTab("login");
+      document.getElementById("authScreen").classList.add("active");
+      toast("লগআউট হয়েছে। ফোন নাম্বার ও পাসওয়ার্ড দিয়ে লগইন করুন।");
+    }
+
+    // Initial boot: 5s progress -> if no valid 30-day session, open Sign Up page
+    runSplashScreen(() => {
+      const sess = getSavedSubAdminSession();
+      if (!sess) {
+        document.getElementById("authScreen").classList.add("active");
+        switchAuthTab("signup");
+      }
+    });
 
     const FIREBASE_DB_URL = "https://ahmoving-39703-default-rtdb.firebaseio.com";
     let db = null;
@@ -990,6 +1584,9 @@
     let driversNodeMap = {};
     let ordersMap = {};
     let partnerNote = null;
+    let adminMessagesMap = {};
+    let customerRequestsMap = {};
+    const ADMIN_MSG_SEEN_KEY = "ah_subadmin_seen_admin_msgs_v1";
     let orderFilter = "all";
     let currentProfileId = null;
     let currentProfileObj = null;
@@ -1024,7 +1621,9 @@
         basic: "btnStatBasic",
         partner: "btnStatPartner",
         orders: "btnStatOrders",
-        running: "btnStatRunning"
+        running: "btnStatRunning",
+        customer_requests: "btnStatCustReq",
+        send_message: "btnStatSendMsg"
       };
       const tabMap = {
         all_users: "tabBtn-all_users",
@@ -1032,7 +1631,9 @@
         partner: "tabBtn-partner",
         orders: "tabBtn-orders",
         running: "tabBtn-orders",
-        notes: "tabBtn-notes"
+        notes: "tabBtn-notes",
+        customer_requests: "tabBtn-customer_requests",
+        send_message: "tabBtn-send_message"
       };
       if (statMap[target]) {
         const s = document.getElementById(statMap[target]);
@@ -1252,7 +1853,7 @@
       const dot = document.getElementById("syncDot");
       const txt = document.getElementById("syncText");
       dot.classList.toggle("offline", !online);
-      txt.textContent = online ? "Firebase লাইভ সিঙ্ক চালু" : "অফলাইন / সংযোগ চেক করুন";
+      txt.textContent = online ? t("syncOnline") : t("syncOffline");
     }
 
     function formatTime(ts) {
@@ -1271,7 +1872,7 @@
       document.getElementById("statBasic").textContent = basics.length;
       document.getElementById("statPartner").textContent = partners.length;
 
-      document.getElementById("allUsersCountTag").textContent = all.length + " জন";
+      document.getElementById("allUsersCountTag").textContent = all.length + " " + t("personUnit");
       document.getElementById("basicCountTag").textContent = basics.length + " জন";
       document.getElementById("partnerCountTag").textContent = partners.length + " জন";
 
@@ -1334,12 +1935,12 @@
       // ডিসপ্লে কাউন্টও কঠোর আলাদা লিস্ট অনুযায়ী আপডেট
       document.getElementById("statBasic").textContent = strictBasics.length;
       document.getElementById("statPartner").textContent = strictPartners.length;
-      document.getElementById("basicCountTag").textContent = strictBasics.length + " জন";
-      document.getElementById("partnerCountTag").textContent = strictPartners.length + " জন";
+      document.getElementById("basicCountTag").textContent = strictBasics.length + " " + t("personUnit");
+      document.getElementById("partnerCountTag").textContent = strictPartners.length + " " + t("personUnit");
 
-      renderList(all.filter(u => filterFn(u, qAll)), "allUsersList", "এখনো কোনো ইউজার রেজিস্ট্রেশন করেননি।");
-      renderList(strictBasics.filter(u => filterFn(u, qBasic)), "basicList", "এখনো কোনো বেসিক ইউজার রেজিস্ট্রেশন করেননি।");
-      renderList(strictPartners.filter(u => filterFn(u, qPartner)), "partnerList", "এখনো কোনো সার্ভিস পার্টনার বা ড্রাইভার রেজিস্ট্রেশন করেননি।");
+      renderList(all.filter(u => filterFn(u, qAll)), "allUsersList", t("emptyAll"));
+      renderList(strictBasics.filter(u => filterFn(u, qBasic)), "basicList", t("emptyBasic"));
+      renderList(strictPartners.filter(u => filterFn(u, qPartner)), "partnerList", t("emptyPartner"));
     }
 
     function destroyLiveMap() {
@@ -1480,7 +2081,7 @@
       const title = document.getElementById("noteTitle").value.trim();
       const body = document.getElementById("noteBody").value.trim();
       if (!body) { toast("অনুগ্রহ করে নোটের বিবরণ লিখুন।"); return; }
-      const payload = { title: title || "অ্যাডমিনের জরুরি নোট", body, targetRole: "partner", updatedAt: Date.now() };
+      const payload = { title: title || t("noteDefaultTitle"), body, targetRole: "partner", updatedAt: Date.now() };
       try {
         if (db) await db.ref("partner_notes/latest").set(payload);
         else await fetch(`${FIREBASE_DB_URL}/partner_notes/latest.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
@@ -1496,6 +2097,100 @@
         else await fetch(`${FIREBASE_DB_URL}/partner_notes/latest.json`, { method: "DELETE" });
         toast("🗑️ পার্টনার নোট মুছে ফেলা হয়েছে।");
       } catch (e) { toast("❌ মুছতে সমস্যা হয়েছে।"); }
+    }
+
+    // NEW: CUSTOMER MESSAGES / REQUESTS RENDER & RESOLVE
+    function renderCustomerRequests() {
+      const entries = Object.entries(customerRequestsMap || {}).map(([id, item]) => ({ id, ...(item || {}) }));
+      entries.sort((a, b) => (b.createdAt || b.updatedAt || 0) - (a.createdAt || a.updatedAt || 0));
+
+      const statEl = document.getElementById("statCustReq");
+      if (statEl) statEl.textContent = entries.length;
+      const tagEl = document.getElementById("custReqCountTag");
+      if (tagEl) tagEl.textContent = entries.length + " টি";
+
+      const box = document.getElementById("customerRequestsList");
+      if (!box) return;
+      if (!entries.length) {
+        box.innerHTML = `<div class="empty-state">এখনো কোনো কাস্টমার মেসেজ বা রিকোয়েস্ট আসেনি।</div>`;
+        return;
+      }
+
+      box.innerHTML = entries.map(p => {
+        const isResolved = p.status === "resolved";
+        const uName = escapeHtml(p.userName || p.name || "কাস্টমার");
+        const uPhone = escapeHtml(p.userPhone || p.phone || "-");
+        const msg = escapeHtml(p.problem || p.message || p.text || "");
+        const timeStr = escapeHtml(p.time || formatTime(p.createdAt));
+        return `
+          <div class="detail-row doc-highlight">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:14px;color:var(--dark-red);">👤 ${uName} (${uPhone})</strong>
+              <span class="badge ${isResolved ? "approved" : "running"}">${isResolved ? "সমাধান হয়েছে" : "নতুন মেসেজ"}</span>
+            </div>
+            <div style="margin-top:6px;white-space:pre-wrap;color:var(--text);font-size:13.5px;">${msg}</div>
+            <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:11.5px;color:var(--muted);font-weight:700;">সময়: ${timeStr} • আইডি: ${escapeHtml(p.id)}</span>
+              ${!isResolved ? `<button class="btn-live" type="button" onclick="markCustomerRequestResolved('${escapeHtml(p.id)}')">সমাধান চিহ্নিত করুন ✓</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function markCustomerRequestResolved(id) {
+      try {
+        const patch = { status: "resolved", resolvedAt: Date.now() };
+        if (db) {
+          await db.ref("sub_admin_problems/" + id).update(patch);
+          await db.ref("support_tickets/" + id).update(patch);
+        } else {
+          await fetch(`${FIREBASE_DB_URL}/sub_admin_problems/${encodeURIComponent(id)}.json`, {
+            method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patch)
+          });
+          await fetch(`${FIREBASE_DB_URL}/support_tickets/${encodeURIComponent(id)}.json`, {
+            method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patch)
+          });
+        }
+        toast("✅ কাস্টমার মেসেজ সমাধান হিসেবে চিহ্নিত হয়েছে!");
+      } catch (e) {
+        toast("❌ আপডেট করতে সমস্যা হয়েছে।");
+      }
+    }
+
+    // NEW: SEND MESSAGE TO USER PANEL
+    async function sendUserPanelMessage() {
+      const rawPhone = (document.getElementById("umPhone").value || "").trim();
+      const phone = rawPhone.replace(/[^0-9a-zA-Z_-]/g, "_");
+      const text = (document.getElementById("umText").value || "").trim();
+      if (!text) {
+        toast("অনুগ্রহ করে মেসেজ লিখুন।");
+        return;
+      }
+      const msgId = "MSG-" + Date.now();
+      const payload = {
+        id: msgId,
+        text,
+        createdAt: Date.now(),
+        time: new Date().toLocaleString("bn-BD")
+      };
+      const path = phone ? `company_messages/users/${phone}/${msgId}` : `company_messages/broadcast/${msgId}`;
+      try {
+        if (db) {
+          await db.ref(path).set(payload);
+        } else {
+          const r = await fetch(`${FIREBASE_DB_URL}/${path}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!r.ok) throw new Error("REST failed");
+        }
+        document.getElementById("umText").value = "";
+        toast("✅ মেসেজ সফলভাবে ইউজার প্যানেলে পাঠানো হয়েছে!");
+      } catch (e) {
+        toast("❌ মেসেজ পাঠাতে সমস্যা হয়েছে।");
+      }
     }
 
     function renderOrders() {
@@ -1549,7 +2244,7 @@
     async function updateOrderStatus(orderId, status) {
       try {
         const patch = { status, updatedAt: Date.now() };
-        if (status === "approved") patch.approvedBy = "Admin (অ্যাডমিন প্যানেল)";
+        if (status === "approved") patch.approvedBy = t("approvedBySubAdmin");
         if (db) await db.ref("orders/" + orderId).update(patch);
         else await fetch(`${FIREBASE_DB_URL}/orders/${encodeURIComponent(orderId)}.json`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patch) });
         toast("স্ট্যাটাস রিয়েল-টাইমে আপডেট হয়েছে!");
@@ -1576,6 +2271,466 @@
       } catch (e) { toast("সার্ভিস যোগ করা যায়নি।"); }
     }
 
+
+    const I18N = {
+      bn: {
+        docTitle: "AH Moving — সাব অ্যাডমিন প্যানেল",
+        headerTitle: "AH Moving — সাব অ্যাডমিন প্যানেল",
+        splashTitle: "AH Moving<br/>Sub-Admin Panel",
+        splashCaption: "লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...",
+        splashOpening: "চালু হচ্ছে...",
+        secSuffix: "সেকেন্ড...",
+        syncOnline: "Firebase লাইভ সিঙ্ক চালু",
+        syncOffline: "অফলাইন / সংযোগ চেক করুন",
+        refresh: "↻ রিফ্রেশ",
+        statAllUsers: "মোট ইউজার",
+        hintAllUsers: "চাপলে আলাদা পেজে সব ইউজার →",
+        statBasic: "বেসিক প্ল্যান ইউজার",
+        hintBasic: "শুধু নাম, নম্বর ও পাসওয়ার্ড →",
+        statPartner: "সার্ভিস পার্টনার / ড্রাইভার",
+        hintPartner: "NID/লাইসেন্স ও লাইভ লোকেশন →",
+        statOrders: "মোট অর্ডার",
+        hintOrders: "চাপলে আলাদা পেজে সব অর্ডার →",
+        statRunning: "রানিং সার্ভিস",
+        hintRunning: "চাপলে রানিং লিস্ট →",
+        tabAllUsers: "👥 মোট ইউজার",
+        tabBasic: "👤 বেসিক ইউজার",
+        tabPartner: "🚚 সার্ভিস পার্টনার / ড্রাইভার",
+        tabOrders: "📦 মোট অর্ডার ও রানিং",
+        tabNotes: "📝 পার্টনারদের নোট",
+        backHome: "← ড্যাশবোর্ডে ফিরুন",
+        allUsersTitle: "👥 মোট রেজিস্ট্রেশনকৃত ইউজার",
+        allUsersSub: "বেসিক এবং সার্ভিস পার্টনার/ড্রাইভার মিলিয়ে সম্পূর্ণ তালিকা",
+        allUsersCard: "সকল ইউজার",
+        searchAll: "নাম, মোবাইল, NID, লাইসেন্স বা ঠিকানা দিয়ে খুঁজুন...",
+        basicTitle: "👤 বেসিক প্ল্যান ইউজার",
+        basicSub: "শুধুমাত্র নাম, মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে তৈরি অ্যাকাউন্ট",
+        basicCard: "বেসিক ইউজার তালিকা",
+        basicRule: "কঠোর নিয়ম: শুধুমাত্র <strong>বেসিক প্ল্যান</strong> ইউজাররাই এখানে থাকবেন। কোনো সার্ভিস পার্টনার বা ড্রাইভার কখনোই এখানে মিশবেন না।",
+        searchBasic: "বেসিক ইউজারের নাম, মোবাইল নম্বর বা ঠিকানা খুঁজুন...",
+        partnerTitle: "🚚 সার্ভিস পার্টনার / ড্রাইভার",
+        partnerSub: "নামের উপর ক্লিক করলে লাইভ লোকেশন ম্যাপে দেখা যাবে",
+        partnerCard: "সার্ভিস পার্টনার / ড্রাইভার তালিকা",
+        partnerRule: "কঠোর নিয়ম: যাদের <strong>পার্টনার/ড্রাইভার রোল, সার্ভিস পার্টনার টাইপ, NID, ড্রাইভিং লাইসেন্স বা গাড়ির তথ্য</strong> আছে, তারা ১০০% এখানেই থাকবেন এবং বেসিকে দেখাবেন না।",
+        searchPartner: "পার্টনার/ড্রাইভারের নাম, মোবাইল, NID বা লাইসেন্স নম্বর দিয়ে খুঁজুন...",
+        ordersTitle: "📦 মোট অর্ডার ও রানিং সার্ভিস",
+        runningTitle: "🟢 রানিং সার্ভিস তালিকা",
+        ordersSub: "অর্ডার অ্যাপ্রুভাল, রানিং ও স্ট্যাটাস পরিবর্তন",
+        ordersCard: "অর্ডার তালিকা",
+        approvedInline: "মোট অ্যাপ্রুভড কাজ:",
+        addOrderBtn: "+ নতুন সার্ভিস / অর্ডার",
+        filterAll: "সব অর্ডার",
+        filterRunning: "রানিং সার্ভিস",
+        filterApproved: "অ্যাপ্রুভড",
+        filterPending: "পেন্ডিং",
+        filterCompleted: "সম্পন্ন",
+        thOrder: "অর্ডার / সার্ভিস",
+        thRoute: "রুট / অবস্থান",
+        thUser: "ইউজার",
+        thPartner: "পার্টনার / কে অ্যাপ্রুভ করেছে",
+        thStatus: "স্ট্যাটাস",
+        thAction: "অ্যাকশন",
+        notesTitle: "📝 পার্টনারদের জন্য বিশেষ নোট",
+        notesSub: "শুধুমাত্র সার্ভিস পার্টনার / ড্রাইভার অ্যাকাউন্টে শো করবে",
+        noteTitleLbl: "নোটের শিরোনাম",
+        noteTitlePh: "যেমন: আজকের জরুরি নির্দেশনা",
+        noteBodyLbl: "নোটের বিস্তারিত (শুধুমাত্র পার্টনার/ড্রাইভাররা দেখবে)",
+        noteBodyPh: "পার্টনারদের জন্য নোট লিখুন...",
+        sendNoteBtn: "📤 রিয়েল-টাইমে নোট পাঠান",
+        clearNoteBtn: "🗑️ নোট মুছে ফেলুন",
+        noNoteTitle: "বর্তমান অ্যাক্টিভ নোট: নেই",
+        noNoteBody: "এখনো কোনো নোট যোগ করা হয়নি।",
+        modalProfileTitle: "ব্যক্তির সম্পূর্ণ প্রোফাইল ও লাইভ লোকেশন",
+        modalOrderTitle: "নতুন সার্ভিস / অর্ডার যোগ করুন",
+        saveBtn: "সংরক্ষণ করুন",
+        personUnit: "জন",
+        basicBadge: "বেসিক প্ল্যান",
+        partnerBadge: "সার্ভিস পার্টনার / ড্রাইভার",
+        livePill: "লাইভ লোকেশন",
+        emptyAll: "এখনো কোনো ইউজার রেজিস্ট্রেশন করেননি।",
+        emptyBasic: "এখনো কোনো বেসিক ইউজার রেজিস্ট্রেশন করেননি।",
+        emptyPartner: "এখনো কোনো সার্ভিস পার্টনার বা ড্রাইভার রেজিস্ট্রেশন করেননি।",
+        emptyOrders: "এই ফিল্টারে কোনো সার্ভিস বা অর্ডার নেই।",
+        approvedBySubAdmin: "Sub Admin (সাব অ্যাডমিন প্যানেল)",
+        noteDefaultTitle: "সাব অ্যাডমিনের জরুরি নোট",
+        noteSentToast: "✅ নোট রিয়েল-টাইমে সার্ভিস পার্টনারদের কাছে পাঠানো হয়েছে!",
+        noteClearedToast: "🗑️ পার্টনার নোট মুছে ফেলা হয়েছে।",
+        statusUpdatedToast: "স্ট্যাটাস রিয়েল-টাইমে আপডেট হয়েছে!",
+        orderAddedToast: "নতুন সার্ভিস যোগ করা হয়েছে!",
+        locRefreshedToast: "লাইভ লোকেশন আপডেট করা হয়েছে"
+      },
+      en: {
+        docTitle: "AH Moving — Sub-Admin Panel",
+        headerTitle: "AH Moving — Sub-Admin Panel",
+        splashTitle: "AH Moving<br/>Sub-Admin Panel",
+        splashCaption: "Loading, please wait...",
+        splashOpening: "Opening...",
+        secSuffix: "seconds...",
+        syncOnline: "Firebase Live Sync ON",
+        syncOffline: "Offline / Check Connection",
+        refresh: "↻ Refresh",
+        statAllUsers: "Total Users",
+        hintAllUsers: "Open all users in separate view →",
+        statBasic: "Basic Plan Users",
+        hintBasic: "Name, phone & password only →",
+        statPartner: "Service Partners / Drivers",
+        hintPartner: "NID/License & live location →",
+        statOrders: "Total Orders",
+        hintOrders: "Open all orders in separate view →",
+        statRunning: "Running Services",
+        hintRunning: "Open running list →",
+        tabAllUsers: "👥 Total Users",
+        tabBasic: "👤 Basic Users",
+        tabPartner: "🚚 Service Partners / Drivers",
+        tabOrders: "📦 Orders & Running",
+        tabNotes: "📝 Partner Notes",
+        backHome: "← Back to Dashboard",
+        allUsersTitle: "👥 All Registered Users",
+        allUsersSub: "Complete list of Basic and Service Partner/Driver accounts",
+        allUsersCard: "All Users",
+        searchAll: "Search by name, phone, NID, license or address...",
+        basicTitle: "👤 Basic Plan Users",
+        basicSub: "Accounts created with name, phone number and password only",
+        basicCard: "Basic Users List",
+        basicRule: "Strict Rule: Only <strong>Basic Plan</strong> users belong here. Service partners or drivers are never mixed in.",
+        searchBasic: "Search basic user by name, phone or address...",
+        partnerTitle: "🚚 Service Partners / Drivers",
+        partnerSub: "Click a name to view live location on map",
+        partnerCard: "Service Partners / Drivers List",
+        partnerRule: "Strict Rule: Accounts with <strong>partner/driver role, NID, driving license, vehicle info or docs</strong> are 100% isolated here.",
+        searchPartner: "Search partner/driver by name, phone, NID or license...",
+        ordersTitle: "📦 Total Orders & Running Services",
+        runningTitle: "🟢 Running Services List",
+        ordersSub: "Order approval, running state & status updates",
+        ordersCard: "Orders List",
+        approvedInline: "Total Approved Jobs:",
+        addOrderBtn: "+ New Service / Order",
+        filterAll: "All Orders",
+        filterRunning: "Running",
+        filterApproved: "Approved",
+        filterPending: "Pending",
+        filterCompleted: "Completed",
+        thOrder: "Order / Service",
+        thRoute: "Route / Location",
+        thUser: "User",
+        thPartner: "Partner / Approved By",
+        thStatus: "Status",
+        thAction: "Action",
+        notesTitle: "📝 Special Notes for Partners",
+        notesSub: "Visible only to Service Partner / Driver accounts",
+        noteTitleLbl: "Note Title",
+        noteTitlePh: "e.g. Urgent instructions for today",
+        noteBodyLbl: "Note Details (visible to partners/drivers only)",
+        noteBodyPh: "Write a note for partners...",
+        sendNoteBtn: "📤 Send Note in Real-Time",
+        clearNoteBtn: "🗑️ Clear Note",
+        noNoteTitle: "Active Note: None",
+        noNoteBody: "No note has been added yet.",
+        modalProfileTitle: "Full Profile & Live Location",
+        modalOrderTitle: "Add New Service / Order",
+        saveBtn: "Save",
+        personUnit: "users",
+        basicBadge: "Basic Plan",
+        partnerBadge: "Service Partner / Driver",
+        livePill: "Live Location",
+        emptyAll: "No users registered yet.",
+        emptyBasic: "No basic users registered yet.",
+        emptyPartner: "No service partners or drivers registered yet.",
+        emptyOrders: "No orders or services match this filter.",
+        approvedBySubAdmin: "Sub Admin (Sub-Admin Panel)",
+        noteDefaultTitle: "Sub-Admin Urgent Note",
+        noteSentToast: "✅ Note sent to service partners in real-time!",
+        noteClearedToast: "🗑️ Partner note cleared.",
+        statusUpdatedToast: "Status updated in real-time!",
+        orderAddedToast: "New service added!",
+        locRefreshedToast: "Live location refreshed"
+      },
+      ar: {
+        docTitle: "AH Moving — لوحة المشرف الفرعي",
+        headerTitle: "AH Moving — Sub-Admin Panel",
+        splashTitle: "AH Moving<br/>Sub-Admin Panel",
+        splashCaption: "جاري التحميل، يرجى الانتظار...",
+        splashOpening: "جاري الفتح...",
+        secSuffix: "ثوانٍ...",
+        syncOnline: "المزامنة المباشرة لـ Firebase مفعلة",
+        syncOffline: "غير متصل / تحقق من الشبكة",
+        refresh: "↻ تحديث",
+        statAllUsers: "إجمالي المستخدمين",
+        hintAllUsers: "افتح جميع المستخدمين في صفحة مستقلة ←",
+        statBasic: "مستخدمو الباقة الأساسية",
+        hintBasic: "الاسم والرقم وكلمة المرور فقط ←",
+        statPartner: "شركاء الخدمة / السائقون",
+        hintPartner: "الهوية/الرخصة والموقع المباشر ←",
+        statOrders: "إجمالي الطلبات",
+        hintOrders: "افتح جميع الطلبات في صفحة مستقلة ←",
+        statRunning: "الخدمات الجارية",
+        hintRunning: "افتح قائمة الخدمات الجارية ←",
+        tabAllUsers: "👥 إجمالي المستخدمين",
+        tabBasic: "👤 المستخدمون الأساسيون",
+        tabPartner: "🚚 شركاء الخدمة / السائقون",
+        tabOrders: "📦 الطلبات والجارية",
+        tabNotes: "📝 ملاحظات الشركاء",
+        backHome: "→ العودة إلى اللوحة",
+        allUsersTitle: "👥 جميع المستخدمين المسجلين",
+        allUsersSub: "قائمة كاملة بحسابات الباقة الأساسية وشركاء الخدمة/السائقين",
+        allUsersCard: "جميع المستخدمين",
+        searchAll: "ابحث بالاسم أو الجوال أو الهوية أو الرخصة أو العنوان...",
+        basicTitle: "👤 مستخدمو الباقة الأساسية",
+        basicSub: "الحسابات المنشأة بالاسم ورقم الجوال وكلمة المرور فقط",
+        basicCard: "قائمة المستخدمين الأساسيين",
+        basicRule: "قاعدة صارمة: يظهر هنا <strong>مستخدمو الباقة الأساسية</strong> فقط ولا يتم خلطهم مع الشركاء.",
+        searchBasic: "ابحث عن مستخدم أساسي بالاسم أو الجوال...",
+        partnerTitle: "🚚 شركاء الخدمة / السائقون",
+        partnerSub: "انقر على الاسم لعرض الموقع المباشر على الخريطة",
+        partnerCard: "قائمة شركاء الخدمة / السائقين",
+        partnerRule: "قاعدة صارمة: الحسابات التي تحتوي على <strong>دور شريك/سائق أو هوية أو رخصة أو مركبة</strong> تظهر هنا فقط.",
+        searchPartner: "ابحث عن شريك/سائق بالاسم أو الجوال أو الهوية...",
+        ordersTitle: "📦 إجمالي الطلبات والخدمات الجارية",
+        runningTitle: "🟢 قائمة الخدمات الجارية",
+        ordersSub: "اعتماد الطلبات والخدمات الجارية وتحديث الحالة",
+        ordersCard: "قائمة الطلبات",
+        approvedInline: "إجمالي الأعمال المعتمدة:",
+        addOrderBtn: "+ خدمة / طلب جديد",
+        filterAll: "كل الطلبات",
+        filterRunning: "جارية",
+        filterApproved: "معتمدة",
+        filterPending: "قيد الانتظار",
+        filterCompleted: "مكتملة",
+        thOrder: "الطلب / الخدمة",
+        thRoute: "المسار / الموقع",
+        thUser: "المستخدم",
+        thPartner: "الشريك / المعتمد بواسطة",
+        thStatus: "الحالة",
+        thAction: "إجراء",
+        notesTitle: "📝 ملاحظات خاصة للشركاء",
+        notesSub: "تظهر لحسابات شركاء الخدمة / السائقين فقط",
+        noteTitleLbl: "عنوان الملاحظة",
+        noteTitlePh: "مثال: تعليمات عاجلة لليوم",
+        noteBodyLbl: "تفاصيل الملاحظة (تظهر للشركاء/السائقين فقط)",
+        noteBodyPh: "اكتب ملاحظة للشركاء...",
+        sendNoteBtn: "📤 إرسال الملاحظة فوراً",
+        clearNoteBtn: "🗑️ حذف الملاحظة",
+        noNoteTitle: "الملاحظة النشطة: لا يوجد",
+        noNoteBody: "لم يتم إضافة أي ملاحظة بعد.",
+        modalProfileTitle: "الملف الكامل والموقع المباشر",
+        modalOrderTitle: "إضافة خدمة / طلب جديد",
+        saveBtn: "حفظ",
+        personUnit: "مستخدم",
+        basicBadge: "باقة أساسية",
+        partnerBadge: "شريك خدمة / سائق",
+        livePill: "موقع مباشر",
+        emptyAll: "لا يوجد مستخدمون مسجلون بعد.",
+        emptyBasic: "لا يوجد مستخدمون أساسيون بعد.",
+        emptyPartner: "لا يوجد شركاء خدمة أو سائقون بعد.",
+        emptyOrders: "لا توجد طلبات مطابقة لهذا الفلتر.",
+        approvedBySubAdmin: "Sub Admin (لوحة المشرف الفرعي)",
+        noteDefaultTitle: "ملاحظة عاجلة من المشرف الفرعي",
+        noteSentToast: "✅ تم إرسال الملاحظة إلى شركاء الخدمة فوراً!",
+        noteClearedToast: "🗑️ تم حذف ملاحظة الشركاء.",
+        statusUpdatedToast: "تم تحديث الحالة فوراً!",
+        orderAddedToast: "تمت إضافة الخدمة الجديدة!",
+        locRefreshedToast: "تم تحديث الموقع المباشر"
+      }
+    };
+
+    let currentLang = localStorage.getItem("ah_subadmin_lang") || "bn";
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.bn[key] || key;
+    }
+
+    function applyLanguage() {
+      const dict = I18N[currentLang] || I18N.bn;
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      const sel = document.getElementById("langSelect");
+      if (sel) sel.value = currentLang;
+
+      document.title = dict.docTitle;
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+      const setPh = (id, val) => { const el = document.getElementById(id); if (el) el.placeholder = val; };
+
+      setHtml("splashTitle", dict.splashTitle);
+      setText("splashCaption", dict.splashCaption);
+      document.querySelector(".hdr-title").textContent = dict.headerTitle;
+      setText("btnRefresh", dict.refresh);
+
+      // Stats cards
+      const statCards = document.querySelectorAll("#homeDashboard .stat-card");
+      if (statCards.length >= 5) {
+        statCards[0].querySelector(".stat-label").textContent = dict.statAllUsers;
+        statCards[0].querySelector(".stat-hint").textContent = dict.hintAllUsers;
+        statCards[1].querySelector(".stat-label").textContent = dict.statBasic;
+        statCards[1].querySelector(".stat-hint").textContent = dict.hintBasic;
+        statCards[2].querySelector(".stat-label").textContent = dict.statPartner;
+        statCards[2].querySelector(".stat-hint").textContent = dict.hintPartner;
+        statCards[3].querySelector(".stat-label").textContent = dict.statOrders;
+        statCards[3].querySelector(".stat-hint").textContent = dict.hintOrders;
+        statCards[4].querySelector(".stat-label").textContent = dict.statRunning;
+        statCards[4].querySelector(".stat-hint").textContent = dict.hintRunning;
+      }
+
+      setText("tabBtn-all_users", dict.tabAllUsers);
+      setText("tabBtn-basic", dict.tabBasic);
+      setText("tabBtn-partner", dict.tabPartner);
+      setText("tabBtn-orders", dict.tabOrders);
+      setText("tabBtn-notes", dict.tabNotes);
+
+      // Subscreens
+      document.querySelectorAll(".btn-back").forEach(b => b.textContent = dict.backHome);
+
+      setText("view-all_users .subscreen-title", dict.allUsersTitle);
+      setText("view-all_users .subscreen-sub", dict.allUsersSub);
+      setText("view-all_users .card-title", dict.allUsersCard);
+      setPh("searchAllUsers", dict.searchAll);
+
+      setText("view-basic .subscreen-title", dict.basicTitle);
+      setText("view-basic .subscreen-sub", dict.basicSub);
+      setText("view-basic .card-title", dict.basicCard);
+      setHtml("view-basic .card-sub-rule", dict.basicRule);
+      setPh("searchBasic", dict.searchBasic);
+
+      setText("view-partner .subscreen-title", dict.partnerTitle);
+      setText("view-partner .subscreen-sub", dict.partnerSub);
+      setText("view-partner .card-title", dict.partnerCard);
+      setHtml("view-partner .card-sub-rule", dict.partnerRule);
+      setPh("searchPartner", dict.searchPartner);
+
+      setText("view-orders .subscreen-sub", dict.ordersSub);
+      setText("view-orders .card-title", dict.ordersCard);
+      const addOrdBtn = document.querySelector("#view-orders .card-hdr .btn-outline");
+      if (addOrdBtn) addOrdBtn.textContent = dict.addOrderBtn;
+
+      setText("ordFilter-all", dict.filterAll);
+      setText("ordFilter-running", dict.filterRunning);
+      setText("ordFilter-approved", dict.filterApproved);
+      setText("ordFilter-pending", dict.filterPending);
+      setText("ordFilter-completed", dict.filterCompleted);
+
+      const ths = document.querySelectorAll("#view-orders th");
+      if (ths.length >= 6) {
+        ths[0].textContent = dict.thOrder;
+        ths[1].textContent = dict.thRoute;
+        ths[2].textContent = dict.thUser;
+        ths[3].textContent = dict.thPartner;
+        ths[4].textContent = dict.thStatus;
+        ths[5].textContent = dict.thAction;
+      }
+
+      setText("view-notes .subscreen-title", dict.notesTitle);
+      setText("view-notes .subscreen-sub", dict.notesSub);
+      const noteLabels = document.querySelectorAll("#view-notes label");
+      if (noteLabels.length >= 2) {
+        noteLabels[0].textContent = dict.noteTitleLbl;
+        noteLabels[1].textContent = dict.noteBodyLbl;
+      }
+      setPh("noteTitle", dict.noteTitlePh);
+      setPh("noteBody", dict.noteBodyPh);
+      const noteBtns = document.querySelectorAll("#view-notes button");
+      if (noteBtns.length >= 2) {
+        noteBtns[0].textContent = dict.sendNoteBtn;
+        noteBtns[1].textContent = dict.clearNoteBtn;
+      }
+
+      setText("profileModal .modal-top h3", dict.modalProfileTitle);
+      setText("orderModal .modal-top h3", dict.modalOrderTitle);
+      const saveOrdBtn = document.querySelector("#orderModal .btn-navy");
+      if (saveOrdBtn) saveOrdBtn.textContent = dict.saveBtn;
+
+      // Re-render dynamic lists & sync badge
+      const dot = document.getElementById("syncDot");
+      setSyncStatus(!(dot && dot.classList.contains("offline")));
+      renderUsers();
+      renderOrders();
+      renderPartnerNote();
+      renderCustomerRequests();
+    }
+
+    function setLanguage(lang) {
+      currentLang = I18N[lang] ? lang : "bn";
+      localStorage.setItem("ah_subadmin_lang", currentLang);
+      applyLanguage();
+    }
+
+
+    function getAdminMessageItems() {
+      const list = [];
+      if (adminMessagesMap && typeof adminMessagesMap === "object") {
+        Object.entries(adminMessagesMap).forEach(([id, val]) => {
+          if (val && typeof val === "object") {
+            if (val.title || val.body || val.message || val.text) {
+              list.push({ id, ...val });
+            } else {
+              // Nested structure like admin_messages/sub_admins/<id>
+              Object.entries(val).forEach(([subId, subVal]) => {
+                if (subVal && typeof subVal === "object" && (subVal.title || subVal.body || subVal.message || subVal.text)) {
+                  list.push({ id: `${id}/${subId}`, ...subVal });
+                }
+              });
+            }
+          }
+        });
+      }
+      list.sort((a, b) => (b.updatedAt || b.createdAt || b.timestamp || 0) - (a.updatedAt || a.createdAt || a.timestamp || 0));
+      return list;
+    }
+
+    function getSeenAdminMsgIds() {
+      try { return JSON.parse(localStorage.getItem(ADMIN_MSG_SEEN_KEY) || "[]"); } catch (e) { return []; }
+    }
+
+    function updateAdminMessagesBadge() {
+      const items = getAdminMessageItems();
+      const seen = new Set(getSeenAdminMsgIds());
+      const unread = items.filter(m => !seen.has(String(m.id))).length;
+      const badge = document.getElementById("adminMsgBadge");
+      if (!badge) return;
+      if (unread > 0) {
+        badge.textContent = String(unread);
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+    }
+
+    function renderAdminMessages() {
+      updateAdminMessagesBadge();
+      const box = document.getElementById("adminMessagesList");
+      if (!box) return;
+      const items = getAdminMessageItems();
+      if (!items.length) {
+        box.innerHTML = `<div class="empty-state">এখনো অ্যাডমিন প্যানেল থেকে কোনো নোটিশ বা মেসেজ আসেনি।</div>`;
+        return;
+      }
+      box.innerHTML = items.map(m => {
+        const title = escapeHtml(m.title || m.subject || "অ্যাডমিন নোটিশ");
+        const body = escapeHtml(m.body || m.message || m.text || "");
+        const sender = escapeHtml(m.sentBy || m.adminName || "Main Admin");
+        const ts = formatTime(m.updatedAt || m.createdAt || m.timestamp);
+        return `
+          <div class="detail-row doc-highlight">
+            <strong style="font-size:14px;color:var(--dark-red);">📌 ${title}</strong>
+            <div style="margin-top:6px;white-space:pre-wrap;color:var(--text);">${body}</div>
+            <div style="margin-top:8px;font-size:11.5px;color:var(--muted);font-weight:700;">প্রেরক: ${sender} • ${escapeHtml(ts)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openAdminMessagesModal() {
+      renderAdminMessages();
+      const items = getAdminMessageItems();
+      const seen = new Set(getSeenAdminMsgIds());
+      items.forEach(m => seen.add(String(m.id)));
+      localStorage.setItem(ADMIN_MSG_SEEN_KEY, JSON.stringify(Array.from(seen)));
+      updateAdminMessagesBadge();
+      document.getElementById("adminMessagesModal").classList.add("show");
+    }
+
+    function closeAdminMessagesModal() {
+      document.getElementById("adminMessagesModal").classList.remove("show");
+    }
+
     function initRealtimeListeners() {
       if (db) {
         db.ref(".info/connected").on("value", snap => setSyncStatus(!!snap.val()));
@@ -1584,10 +2739,9 @@
         db.ref("drivers").on("value", snap => { driversNodeMap = snap.val() || {}; renderUsers(); updateOpenProfileLiveLocation(); });
         db.ref("orders").on("value", snap => { ordersMap = snap.val() || {}; renderOrders(); });
         db.ref("partner_notes/latest").on("value", snap => { partnerNote = snap.val() || null; renderPartnerNote(); });
-        db.ref("cms_media/logoUrl").on("value", snap => {
-          const url = snap.val();
-          if (url) document.getElementById("adminLogo").innerHTML = `<img src="${escapeHtml(url)}" alt="AH" />`;
-        });
+        db.ref("admin_messages").on("value", snap => { adminMessagesMap = snap.val() || {}; renderAdminMessages(); });
+        db.ref("sub_admin_problems").on("value", snap => { customerRequestsMap = snap.val() || {}; renderCustomerRequests(); });
+        // Logo locked to 37029_3.png as requested
       } else {
         refreshAll();
         setInterval(refreshAll, 2500);
@@ -1596,28 +2750,35 @@
 
     async function refreshAll() {
       try {
-        const [uRes, pRes, dRes, oRes, nRes] = await Promise.all([
+        const [uRes, pRes, dRes, oRes, nRes, mRes, crRes] = await Promise.all([
           fetch(`${FIREBASE_DB_URL}/users.json?t=${Date.now()}`, { cache: "no-store" }),
           fetch(`${FIREBASE_DB_URL}/partners.json?t=${Date.now()}`, { cache: "no-store" }),
           fetch(`${FIREBASE_DB_URL}/drivers.json?t=${Date.now()}`, { cache: "no-store" }),
           fetch(`${FIREBASE_DB_URL}/orders.json?t=${Date.now()}`, { cache: "no-store" }),
-          fetch(`${FIREBASE_DB_URL}/partner_notes/latest.json?t=${Date.now()}`, { cache: "no-store" })
+          fetch(`${FIREBASE_DB_URL}/partner_notes/latest.json?t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`${FIREBASE_DB_URL}/admin_messages.json?t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`${FIREBASE_DB_URL}/sub_admin_problems.json?t=${Date.now()}`, { cache: "no-store" })
         ]);
         if (uRes.ok) usersMap = (await uRes.json()) || {};
         if (pRes.ok) partnersNodeMap = (await pRes.json()) || {};
         if (dRes.ok) driversNodeMap = (await dRes.json()) || {};
         if (oRes.ok) ordersMap = (await oRes.json()) || {};
         if (nRes.ok) partnerNote = (await nRes.json()) || null;
+        if (mRes && mRes.ok) adminMessagesMap = (await mRes.json()) || {};
+        if (crRes && crRes.ok) customerRequestsMap = (await crRes.json()) || {};
         setSyncStatus(true);
         renderUsers();
         renderOrders();
         renderPartnerNote();
+        renderAdminMessages();
+        renderCustomerRequests();
         updateOpenProfileLiveLocation();
       } catch (e) {
         setSyncStatus(false);
       }
     }
 
+    applyLanguage();
     initRealtimeListeners();
   </script>
 </body>
